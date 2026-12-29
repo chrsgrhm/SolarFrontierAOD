@@ -206,7 +206,7 @@ class WeatherService extends System.ServiceDelegate {
         // air quality and pollen (setting index, option): line 3, columns, rows, gauges, line-2 bar; and Context
         // (line 3 and big text), so its air warnings work without an air metric on the face
         if (!isSet([ 22, 32, 15, 38, 16, 38, 17, 38, 2, 17, 3, 17, 4, 17, 13, 16, 14, 16, 21, 14,
-                     22, 38, 15, 44, 16, 44, 17, 44, 31, 32, 31, 38, 22, 47, 31, 47 ]b)) {   // + big text (31), + Context (47)
+                     22, 38, 15, 44, 16, 44, 17, 44, 31, 32, 31, 38, 22, 47, 31, 47, 9, 21, 25, 21 ]b)) {   // + big text (31), + Context (47)
             Background.exit(mResult);
             return;
         }

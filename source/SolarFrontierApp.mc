@@ -14,7 +14,7 @@ class SolarFrontierApp extends Application.AppBase {
 
     function getInitialView() {
         mView = new SolarFrontierView();
-        return [ mView, new PowerDelegate(mView) ];
+        return [ mView ];
     }
 
     // Settings changed in the Garmin Connect app (faces installed from the Connect IQ Store).

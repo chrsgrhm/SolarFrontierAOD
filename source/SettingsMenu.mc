@@ -28,9 +28,9 @@ class MenuView extends WatchUi.View {
         mFace = face;
         // Settings grouped by theme, in screen order. The menu lists the group titles; the Garmin Connect app shows
         // the same groups as sub-pages with a description (tools/make_project.py reads this list).
-        mItems = [ 12, 5, 6, 11, 25, 24, 32,  0, 19, 1, 20, 21, 22,  7,  23, 8,  13, 14,
-                   15, 16, 17, 18, 31,  2, 3, 4,  9, 10,  26, 27, 28, 29,  30,  33 ]b;
-        mStarts = [ 0, 7, 13, 14, 16, 18, 23, 26, 28, 32, 33, 34 ]b;
+        mItems = [ 12, 5, 6, 11, 24, 32,  0, 19, 1, 20, 21, 22, 9, 25,  7,  23, 8,  13, 14,
+                   2, 3, 4, 15, 16, 17,  15, 16, 17, 18, 31,  10,  26, 27, 28, 29,  30 ]b;   // (columns 1 to 3 twice)
+        mStarts = [ 0, 6, 14, 15, 17, 19, 25, 30, 31, 35, 36 ]b;
         show();
     }
 
@@ -39,7 +39,16 @@ class MenuView extends WatchUi.View {
             return mStarts.size() - 1;
         }
         if (mLevel == 1) {
-            return mStarts[mGroup + 1] - mStarts[mGroup];
+            // the end of two groups shows only while it applies: line 3's left and right with "Two items", and the
+            // columns under the rows with a row set to Columns
+            var hide = 0;
+            if (mGroup == 1 && Cfg.get(Cfg.R3) != Cfg.R3_TWO) {
+                hide = 2;
+            } else if (mGroup == 5 && Cfg.get(Cfg.ROW1) != Cfg.RW_COLS && Cfg.get(Cfg.ROW2) != Cfg.RW_COLS
+                    && Cfg.get(Cfg.ROW3) != Cfg.RW_COLS) {
+                hide = 3;
+            }
+            return mStarts[mGroup + 1] - mStarts[mGroup] - hide;
         }
         if (mKey == Cfg.CD_TIME) {
             return (mHour < 0) ? 24 : 4;           // hours, then quarter hours

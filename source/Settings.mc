@@ -11,12 +11,13 @@ module Cfg {
     const ROW1 = 2;            // ROW2 = 3, ROW3 = 4 (Rows layout)
     const ROW2 = 3;
     const ROW3 = 4;
-    const THEME = 5;
+    const THEME = 5;           // 0 dark, 1 light, both with block gauges; 2 dark, 3 light with bar gauges
     const MINUTES = 6;
     const CIRCLE = 7;
     const ZONE = 8;            // 2nd time zone: 0 Zulu, then UTC-12 .. UTC+14 with the half-hour zones (in order)
-    const WX_SOURCE = 9;
-    const WX_INTERVAL = 10;
+    const L3_LEFT = 9;         // line 3 "Two items": the left short item (an index into HALF; was the weather source)
+    const WX_INTERVAL = 10;    // Open-Meteo every WX_MINUTES, or WX_GARMIN
+    const WX_GARMIN = 7;
     const COLON = 11;
     const LAYOUT = 12;         // 0 Rows, 1 Chart
     const GAUGE_L = 13;        // side gauges, shared by both layouts
@@ -32,7 +33,7 @@ module Cfg {
     const TIMEFMT = 23;        // watch setting, 24 hours, 12 hours, 12 hours with a leading zero
     const WRIST = 24;          // wrist raise detail bits: 1 = Rows details off, 2 = side-gauge values off, 4 = chart min/max off,
                                // 8 = always shown, not only after a wrist raise
-    const GAUGE_STYLE = 25;    // side gauges: 0 bar (Enduro style), 1 blocks
+    const L3_RIGHT = 25;       // the right short item (was the gauge style)
     const CD_DAY = 26;         // countdown target date and time
     const CD_MONTH = 27;
     const CD_YEAR = 28;        // option 0 = 2026
@@ -42,9 +43,7 @@ module Cfg {
     const SECS = 32;           // the rail: 0 seconds after a wrist raise, 1 daylight, 2 the day, 3..16 the line 2
                                // bar's readings (without its Off), 17 off, 18 seconds that keep running at rest
     const SECS_AOD = 18;
-    const FAITH = 33;          // prayer times: 0 off, 1 Angelus, 2 / 3 Orthodox fasts (new / old calendar), 4 Hindu, 5 Jewish,
-                               // 6.. Muslim, one per calculation method, 13.. with the Hanafi Asr (tools/faith_data.json)
-    const COUNT = 34;          // (35 made Garmin's own table of settings jump from 0.7 to 1.2 kB of the face's memory)
+    const COUNT = 33;          // (35 made Garmin's own table of settings jump from 0.7 to 1.2 kB of the face's memory)
 
     // row metrics (Rows layout)
     const RW_STEPS = 0;
@@ -57,6 +56,7 @@ module Cfg {
     const RW_SOLAR = 7;
     const RW_MOVE = 8;
     const RW_DAYLIGHT = 9;
+    const RW_COLS = 19;        // the Chart layout's columns 1 to 3, side by side in one row
     const RW_HR_PLAIN = 18;    // heart rate as a number, without the zone bar
 
     // gauge options (Rim layout)
@@ -79,7 +79,8 @@ module Cfg {
     const R2R_OFF = 7;
     const R3_OFF = 24;
     const R3_SEC = 43;
-    const R3_SEC_AOD = 54;     // seconds that keep running at rest (line 3 only, not big text)
+    const R3_TWO = 50;         // two short items (L3_LEFT, L3_RIGHT)
+    const R3_SEC_AOD = 49;     // seconds that keep running at rest (line 3 only, not big text)
     const RW_OFF = 10;
     const CO_OFF = 29;
     const CM_OFF = 15;
@@ -126,23 +127,34 @@ module Cfg {
     const CM_PRESSURE = 12;
     const CM_NOTIF = 13;
     const CM_BATTERY = 14;
-    const CM_PRAY = 17;            // the next prayer time (beta)
-    const CM_SEC_AOD = 18;         // seconds that keep running at rest
+    const CM_SEC_AOD = 17;         // seconds that keep running at rest
     const CM_SEC = 16;             // seconds after a wrist raise (after Off, so stored values keep their meaning)
 
     // weather update intervals in minutes, matching the WX_INTERVAL options
     const WX_MINUTES = [ 15, 20, 30, 45, 60, 5, 10 ]b;        // options 5 and 6 appended; shown in order of minutes
     const L1 = [ 3, 4, 5, 6, 10, 11, 13, 15, 16, 18, 21, 25, 26, 27, 33, 34, 48 ]b;    // line 1 text options 3.. -> line-3 metric
 
-    const DEFAULTS = [ 0, 0, 0, 1, 18, 0, 0, 0, 0, 1, 2, 2, 0, 0, 1, 1, 0, 12, 1, 0, 0, 0, 47, 0, 13, 1, 24, 11, 0, 36, 0, 4, 18, 0 ]b;
-    const COUNTS = [ 8, 7, 19, 19, 19, 2, 4, 19, 37, 2, 7, 3, 2, 17, 17, 50, 50, 50, 26, 20, 8, 15, 55, 4, 15, 2, 31, 12, 21, 96, 7, 54, 19, 16 ]b;
+    // the short items for half of line 3, in the settings' order: its own (from 100), then column options (29: off)
+    const IT_WEEK = 100;
+    const IT_TEMP = 101;
+    const IT_SECS = 102;
+    const HALF = [ 100, 101, 102, 29, 12, 20, 0, 5, 2, 10, 11, 21, 13, 17, 40, 19, 16, 15, 14, 25, 30, 38, 31, 6, 7, 9, 8, 49, 33 ]b;
+
+    const DEFAULTS = [ 0, 0, 0, 1, 19, 0, 0, 0, 0, 0, 2, 2, 0, 0, 1, 12, 6, 15, 1, 0, 0, 0, 50, 0, 13, 1, 24, 11, 0, 36, 0, 4, 18 ]b;
+    const COUNTS = [ 8, 7, 20, 20, 20, 4, 4, 18, 37, 29, 8, 3, 2, 17, 17, 50, 50, 50, 26, 20, 8, 15, 54, 4, 15, 29, 31, 12, 21, 96, 7, 54, 19 ]b;
 
     // (the menu's groups live in SettingsMenu.mc, so they take memory only while the menu is open)
 
     function get(i) {
         var v = null;
         try {
-            v = Application.Properties.getValue("k" + i);         // storage names: k0 ... k33
+            v = Application.Properties.getValue("k" + i);         // storage names: k0 ... k32
+            // Seconds AOD as the first store version saved it
+            if (i == CIRCLE && v == 18) {
+                v = CM_SEC_AOD;
+            } else if (i == R3 && v == 54) {
+                v = R3_SEC_AOD;
+            }
         } catch (e) {
             // right after a store install the settings may not be on the watch yet: the defaults
         }

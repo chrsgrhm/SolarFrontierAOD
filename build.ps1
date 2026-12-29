@@ -42,6 +42,7 @@ if ($Export) {
 }
 & (Join-Path $Sdk "bin\monkeyc.bat") -r -O 2z -f monkey.jungle -d $Device -y $Key -o $Out
 if ($LASTEXITCODE -ne 0) { throw "Build failed (exit code $LASTEXITCODE)." }
+Write-Host "Size: $((Get-Item $Out).Length) bytes"
 Write-Host "Built $Out  ->  copy it to GARMIN\APPS on the watch" -ForegroundColor Green
 
 if ($Sim) {

@@ -10,9 +10,12 @@ An unofficial, modified version of Solar Frontier by nihasaRO, for the Instinct 
 WHAT THIS VERSION ADDS
 - Seconds that keep running with your wrist down: in the circle, on the rail under the battery, or on line 3. Only the seconds redraw each second.
 - Heart rate as a plain, larger number in any row, without the zone bar.
+- Two short items on line 3, and up to three in a row.
 - Gauge numbers, % of goal and the chart's range can stay on all the time, not only after a wrist raise.
 
-Everything else from Solar Frontier 1.10 is still here: Rows and Chart layouts, dark and light themes, Context messages, weather, sun and moon, and settings on the watch or in Garmin Connect.
+Left out to make room: prayer times and religious dates. If you want those, use the original Solar Frontier.
+
+The rest of Solar Frontier 1.10 is here: Rows and Chart layouts, dark and light themes, Context messages, weather, sun and moon, and settings on the watch or in Garmin Connect.
 
 GOOD TO KNOW
 - Works on the Instinct 3 Solar only.
@@ -34,4 +37,7 @@ Free, in my spare time. Report problems at YOUR-GITHUB-LINK/issues
 
 ## What's new
 
-First release, based on Solar Frontier 1.10: always-on seconds, a plain heart rate row, and extra values that can stay on.
+- Line 3 can show two short items side by side, such as the week number and the temperature. Set Line 3 to "Two items", then pick the left and right.
+- A row can show up to three columns, such as heart rate, altitude and rain chance. Set a row to "Columns (1 to 3)", then pick them in Column 1 to 3, right below the rows.
+- Settings are simpler: gauge style is part of Theme, and the weather source and update time are one setting.
+- Removed: prayer times and religious dates, to free memory for the new rows. The original Solar Frontier still has them.

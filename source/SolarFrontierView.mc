@@ -45,7 +45,8 @@ class SolarFrontierView extends WatchUi.WatchFace {
     private const ROW_ICON_X = 28;
     private const ROW_BAR_X = 42;
     private const ROW_VALUE_R = 148; // values right-aligned here
-    private const SEC_X = 65;        // line 3 "SEC 42": where the digits start ("SEC " is 26 px, two digits up to 16)
+    private const IT_WIND = 253;     // item icons that are not glyphs (colItem); above every glyph number
+    private const IT_SEC = 254;
 
     private var fg = Graphics.COLOR_WHITE;
     private var bg = Graphics.COLOR_BLACK;
@@ -99,9 +100,9 @@ class SolarFrontierView extends WatchUi.WatchFace {
     private var battDays;
     private var solarNow;
     private var awake = false;     // true for the few seconds after a wrist raise
+    private var secX = -1;         // where line 3's running seconds are drawn, or -1
     private var secShown = -1;     // the second drawn last
     private var secHold = false;   // just gone to rest: the extra redraw keeps that second (see seconds())
-    var secOk = true;              // false once the watch stopped the per-second updates (power budget)
     private var ctxWarn = false;   // the last Context message asks for action now (drawn boxed)
     private var chartWait = 0;     // redraws left before the chart is rebuilt after a menu (0: none pending)
     private var arcX;              // dotted-arc positions inside the subscreen
@@ -140,9 +141,6 @@ class SolarFrontierView extends WatchUi.WatchFace {
     private var sunriseText = "--:--";
     private var sunsetText = "--:--";
     private var sunriseMin = -1;
-    private var pray;              // prayer times (beta): [ minute, name, minute, name ... ] in order, or null
-    private var faithDate;         // the religious date (or the Orthodox fast), as text, or null
-    private var faithKey = 0;      // the settings these were worked out for
     private var polar = 0;         // 1 polar day, -1 polar night (no sunrise or sunset today), 0 otherwise
     private var sunsetMin = -1;
 
@@ -249,10 +247,12 @@ class SolarFrontierView extends WatchUi.WatchFace {
                 n += (cfg[Cfg.ROW1 + k] == Cfg.RW_OFF) ? 0 : 1;
             }
             var y = ROW_Y + (3 - n) * ROW_PITCH / 2;
+            var left = n;                                    // rows still to draw: the last one has room below it
             for (var k = 0; k < 3; k += 1) {
                 if (cfg[Cfg.ROW1 + k] != Cfg.RW_OFF) {
+                    left -= 1;
                     // gauge numbers always on: three rows make room for them (the first 2 px lower, the second 1 px)
-                    drawRow(dc, cfg[Cfg.ROW1 + k], y + ((gv && n == 3 && cfg[Cfg.WRIST] >= 8) ? 2 - k : 0));
+                    drawRow(dc, cfg[Cfg.ROW1 + k], y + ((gv && n == 3 && cfg[Cfg.WRIST] >= 8) ? 2 - k : 0), (left == 0) ? 1 : 0);
                     y += ROW_PITCH;
                 }
             }
@@ -262,7 +262,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
     // Seconds AOD: at rest the watch calls this every second. Only the seconds are redrawn (the rail's bar, the digits in
     // the circle and / or on line 3, wherever Seconds AOD is chosen); the rest of the face stays as the last full redraw left it.
     function onPartialUpdate(dc as Dc) as Void {
-        if (awake || !secOk || behindMenu || skipOnce || fSmall == null) {
+        if (awake || behindMenu || skipOnce || fSmall == null) {
             return;
         }
         secHold = false;
@@ -277,9 +277,9 @@ class SolarFrontierView extends WatchUi.WatchFace {
             clearBox(dc, subCx - 16, subCy - 10, 32, 21);
             drawCircleSeconds(dc);
         }
-        if (cfg[Cfg.R3] == Cfg.R3_SEC_AOD) {
-            clearBox(dc, SEC_X, 55, 17, 13);
-            drawLineSeconds(dc);
+        if (secX >= 0) {
+            clearBox(dc, secX, 55, 17, 13);
+            dc.drawText(secX, 55, fSmall, secondsText(), Graphics.TEXT_JUSTIFY_LEFT);
         }
     }
 
@@ -307,11 +307,6 @@ class SolarFrontierView extends WatchUi.WatchFace {
 
     private function drawCircleSeconds(dc as Dc) as Void {
         drawCentered(dc, glyphs(1, secondsText()), subCy - 10);
-    }
-
-    // Line 3: the digits start at a fixed place, so the label never moves and the redrawn area stays small.
-    private function drawLineSeconds(dc as Dc) as Void {
-        dc.drawText(SEC_X, 55, fSmall, secondsText(), Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     // What a redraw needs from the device settings and the system stats, read before anything is drawn. Both are
@@ -354,7 +349,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
         var circle = cfg[Cfg.CIRCLE];
         var rim = cfg[Cfg.LAYOUT] == 1;
         altitude = null;
-        if (circle == Cfg.CM_ALTITUDE || (rim && colWants(Cfg.FI_ALTITUDE)) || lineShows(5) || lineShows(41)
+        if (circle == Cfg.CM_ALTITUDE || colWants(Cfg.FI_ALTITUDE) || lineShows(5) || lineShows(41)
                 || lineShows(47)) {                    // (Context: the snow line)
             altitude = altNow;                           // live first (no history read); the history only stands in
             if (altitude == null) {
@@ -364,7 +359,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
                 altitude = altitude * 3.28084;
             }
         }
-        if (circle == Cfg.CM_PRESSURE || (rim && (colWants(Cfg.FI_PRESSURE) || colWants(34))) || lineShows(3)
+        if (circle == Cfg.CM_PRESSURE || colWants(Cfg.FI_PRESSURE) || colWants(34) || lineShows(3)
                 || lineShows(28) || lineShows(44) || cfg[Cfg.CORNER] == Cfg.CORNER_STORM) {
             pressShown = true;
             readPressure(nowSec);                        // keeps the last value if no new sample came in
@@ -377,14 +372,11 @@ class SolarFrontierView extends WatchUi.WatchFace {
             recordSolar(nowSec);                         // (SpO2 and the watch temperature: readSlow)
         }
         readWeatherAndSun();
-        var ct = System.getClockTime();
-        var cm = ct.hour * 60 + ct.min;
-        if (nowSec - sunRead > 21600 || faithKey != cfg[Cfg.FAITH]
-                || (faithKey > 0 && (cm == 0 || cm == sunsetMin))) {
-            updateSun();                                 // safety net: no wake-up for 6 hours; prayer times: a new setting,
-        }                                                // midnight (new day) and sunset (new Jewish date)
+        if (nowSec - sunRead > 21600) {
+            updateSun();                                 // safety net: no wake-up for 6 hours
+        }
         checkWeatherAge(nowSec);
-        var want = (cfg[Cfg.WX_SOURCE] == 1) ? (wxRetry ? 5 : Cfg.WX_MINUTES[cfg[Cfg.WX_INTERVAL]]) : 0;   // after an error: every 5 min
+        var want = (cfg[Cfg.WX_INTERVAL] != Cfg.WX_GARMIN) ? (wxRetry ? 5 : Cfg.WX_MINUTES[cfg[Cfg.WX_INTERVAL]]) : 0;   // after an error: every 5 min
         if (regMinutes < 0) {
             var r = stored("wxReg");
             regMinutes = (r instanceof Lang.Number) ? r : 0;
@@ -616,7 +608,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
         var rs = cfg[Cfg.SECS];
         var cl = System.getClockTime();
         if (rs == 0 || rs == Cfg.SECS_AOD) {             // the seconds: after a wrist raise, or always (AOD)
-            return (awake || (rs != 0 && secOk)) ? seconds() * 100 / 59 : null;
+            return (awake || rs != 0) ? seconds() * 100 / 59 : null;
         }
         if (rs >= 3) {                                   // the line 2 bar's readings, in its order (without its Off)
             rs -= 3;
@@ -684,7 +676,12 @@ class SolarFrontierView extends WatchUi.WatchFace {
     // The original options (0-6) stay centred on x 62, the newer ones on x 60, as before.
     private function drawRow3(dc as Dc, now) as Void {
         var r3 = cfg[Cfg.R3];
+        secX = -1;
         if (r3 == Cfg.R3_OFF) {
+            return;
+        }
+        if (r3 == Cfg.R3_SEC_AOD || r3 == Cfg.R3_TWO) {                          // the running seconds alone, or two short items
+            drawItems(dc, (r3 == Cfg.R3_TWO) ? [ Cfg.HALF[cfg[Cfg.L3_LEFT]], Cfg.HALF[cfg[Cfg.L3_RIGHT]] ] : [ Cfg.IT_SECS ], now, 57, 98, 55, 9, 2);
             return;
         }
         var x;
@@ -694,15 +691,6 @@ class SolarFrontierView extends WatchUi.WatchFace {
             drawArrowSmall(dc, x + 4, 61, wx[6]);
             dc.drawText(x + 12, 55, fSmall, wt, Graphics.TEXT_JUSTIFY_LEFT);
             return;
-        }
-        if (r3 == Cfg.R3_SEC_AOD) {
-            if (!awake && !secOk) {
-                r3 = Cfg.R3_SEC;                             // stopped by the watch: SEC --
-            } else {
-                dc.drawText(SEC_X - 26, 55, fSmall, "SEC", Graphics.TEXT_JUSTIFY_LEFT);
-                drawLineSeconds(dc);
-                return;
-            }
         }
         var lt = line3Text(r3, now);
         var lw = dc.getTextWidthInPixels(lt, fSmall);
@@ -763,16 +751,16 @@ class SolarFrontierView extends WatchUi.WatchFace {
     // The gauge for each row kind (rows and gauges show the same levels); the heart-rate row has none.
     private const ROW_GA = [ 4, 5, 0, 1, 0, 6, 2, 3, 7, 8 ]b;
 
-    private function drawRow(dc as Dc, kind, y) as Void {
+    private function drawRow(dc as Dc, kind, y, place) as Void {
         if (kind == Cfg.RW_OFF) {
             return;
         }
-        if (kind == Cfg.RW_HR_PLAIN) {
-            // heart rate alone: no zone bar, the icon and the number in the larger column digits, centred
-            var t = glyphs(2, num(hrNow));
-            var hx = CX - (16 + dc.getTextWidthInPixels(t, fSmall)) / 2;
-            drawIconBox(dc, Ic.I_HEART, hx, y, 11, 11);
-            dc.drawText(hx + 16, y - 2, fSmall, t, Graphics.TEXT_JUSTIFY_LEFT);
+        if (kind == Cfg.RW_COLS) {                           // the Chart layout's three columns, in one line
+            drawItems(dc, [ cfg[Cfg.COL1], cfg[Cfg.COL2], cfg[Cfg.COL3] ], null, CX, 120, y, 5, place);
+            return;
+        }
+        if (kind == Cfg.RW_HR_PLAIN) {                       // heart rate alone, without the zone bar
+            drawItems(dc, [ Cfg.CO_HR ], null, CX, 120, y, 5, place);
             return;
         }
         drawIconBox(dc, Ic.ROW[kind], ROW_ICON_X, y, 11, 11);
@@ -1071,14 +1059,8 @@ class SolarFrontierView extends WatchUi.WatchFace {
             return contextText();
         } else if (i == 23) {                                // 2nd time zone
             return zoneText();
-        } else if (i == 24) {
-            var p = nextPrayer();                            // "ASR 15:42", in the last hour "ASR -26M", then "ASR +5M"
-            if (pray == null) {
-                return (faithDate == null) ? "PRAYER " + p[0] : p[0];
-            }
-            return p[0] + " " + p[(p[3] > 60) ? 1 : 2];
-        } else if (i == 25) {
-            return (faithDate == null) ? "DATE --" : faithDate;
+        } else if (i == 24 || i == 25) {                     // big text only: week number, temperature now
+            return colItem((i == 24) ? Cfg.IT_WEEK : Cfg.IT_TEMP, Time.now())[1];
         } else if (i == 26) {                                // recovery time after training
             l = "RECOVERY ";
             v = num(actInfo().timeToRecovery) + "H";
@@ -1712,7 +1694,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
                             glyphs(3, num((kind == Cfg.GA_OFF + 5) ? wx[11] : ((kind == Cfg.GA_OFF + 7) ? wx[29] : value))),
                             left ? Graphics.TEXT_JUSTIFY_LEFT : Graphics.TEXT_JUSTIFY_RIGHT);
             }
-            var blocks = cfg[Cfg.GAUGE_STYLE] == 1;
+            var blocks = cfg[Cfg.THEME] < 2;
             if (blocks) {
                 var bx = left ? 3 : 167;
                 var lit = (value == null) ? 0 : (value * 12 / 100.0 + 0.5).toNumber();
@@ -1840,35 +1822,131 @@ class SolarFrontierView extends WatchUi.WatchFace {
         if (kind == Cfg.CO_OFF) {
             return;
         }
-        var icon;
-        var text;
-        if (kind >= 14) {
-            text = extraText(kind - 14);
-            icon = Ic.COL[kind - 14];
-            if (kind == 14) {                                // wind: the icon is the direction arrow
-                drawArrowSmall(dc, cx, 122, wx[6]);
-                icon = 255;
-            }
-        } else if (kind == Cfg.CO_HR) {
-            icon = Ic.I_HEART;
-            text = num(hrNow);
-        } else if (kind == Cfg.CO_SPO2) {
-            icon = Ic.F_DROP;
-            text = (spo2 == null) ? "--" : num(spo2) + "%";
-        } else {
-            icon = Ic.FIELD[kind];
-            text = fieldText(kind);
+        var it = colItem(kind, null);
+        if (it[0] == IT_WIND) {
+            drawArrowSmall(dc, cx, 122, wx[6]);
+        } else if (it[0] != 255) {
+            drawIconBox(dc, it[0], cx - 5, 117, 11, 11);
         }
-        if (icon != 255) {
-            drawIconBox(dc, icon, cx - 5, 117, 11, 11);
-        }
+        var text = it[1];
         var t = glyphs(2, text);                      // the small text when it is too wide in the column size
         var small = dc.getTextWidthInPixels(t, fSmall) > 46;
         dc.drawText(cx, small ? 131 : 129, fSmall, small ? text : t, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
+    // [ icon, text ] of a column option, or of one of line 3's own short items (Cfg.HALF). Icon: 255 none, IT_WIND the
+    // direction arrow, IT_SEC the running seconds with their label.
+    private function colItem(kind, now) {
+        if (kind == Cfg.IT_WEEK) {
+            var g = Gregorian.info(now, Time.FORMAT_SHORT);
+            return [ 255, "W" + isoWeek(g.year, g.month, g.day, g.day_of_week).format("%d") ];
+        }
+        if (kind == Cfg.IT_TEMP) {
+            return [ 255, degText(wx[1]) ];
+        }
+        if (kind == Cfg.IT_SECS) {
+            return [ IT_SEC, secondsText() ];
+        }
+        if (kind >= 14) {
+            return [ (kind == 14) ? IT_WIND : Ic.COL[kind - 14], extraText(kind - 14) ];
+        }
+        if (kind == Cfg.CO_HR) {
+            return [ Ic.I_HEART, num(hrNow) ];
+        }
+        if (kind == Cfg.CO_SPO2) {
+            return [ Ic.F_DROP, (spo2 == null) ? "--" : num(spo2) + "%" ];
+        }
+        return [ Ic.FIELD[kind], fieldText(kind) ];
+    }
+
+    // One to three items side by side, each an icon and a text, centred on cx within width px. The fewer, the larger:
+    // one item 19 px (only where there is room below: place 1), two 15 px, three 11 px (the small font). What doesn't fit
+    // goes to the small font, and then loses its icons, from the right. Place: 0 a row, 1 the last row, 2 line 3 (always
+    // small, with a dotted divider).
+    private function drawItems(dc as Dc, kinds, now, cx, width, y, minGap, place) as Void {
+        var items = [];
+        var last = "";                                       // the text of the last item (with one item: the only one)
+        var page = (place == 2) ? -1 : 2;                    // the size: a page of the font (glyphs()), -1 the small text
+        for (var i = 0; i < kinds.size(); i += 1) {
+            // (the running seconds only once: one place is redrawn each second)
+            if (kinds[i] != Cfg.CO_OFF && !(i == 1 && kinds[1] == Cfg.IT_SECS && kinds[0] == Cfg.IT_SECS)) {
+                var it = colItem(kinds[i], now);
+                it.add(0);                                   // [2] width, [3] text in its size
+                it.add(it[1]);
+                items.add(it);
+                last = it[1];
+            }
+        }
+        var n = items.size();
+        if (n > 2) {
+            page = -1;
+        } else if (n == 1 && place == 1) {
+            page = 1;
+            var c = last.toCharArray();
+            for (var i = 0; i < c.size(); i += 1) {
+                if ("0123456789-%\u00b0".find(c[i].toString()) == null) {
+                    page = 2;                                // that size has no letters
+                }
+            }
+        }
+        var sum = 0;
+        while (true) {
+            sum = 0;
+            for (var i = 0; i < n; i += 1) {
+                var it = items[i];
+                it[3] = (page < 0) ? it[1] : glyphs(page, it[1]);
+                // width: seconds are fixed (label 26, digits 16), so nothing moves from one second to the next
+                it[2] = (it[0] == IT_SEC) ? 42 : dc.getTextWidthInPixels(it[3], fSmall) + ((it[0] == 255) ? 0 : 14);
+                sum += it[2];
+            }
+            if (page < 0) {
+                break;
+            }
+            if (sum + minGap * (n - 1) <= width - 8) {       // (8 px less: they reach further into the cut corners)
+                width -= 8;
+                break;
+            }
+            page = -1;
+        }
+        for (var i = n - 1; i >= 0 && sum + minGap * (n - 1) > width; i -= 1) {
+            if (items[i][0] < IT_SEC) {
+                items[i][0] = 255;
+                items[i][2] -= 14;
+                sum -= 14;
+            }
+        }
+        var gap = (n > 1) ? (width - sum) / (n - 1) : 0;
+        gap = (gap > 24) ? 24 : ((gap < 3) ? 3 : gap);
+        var x = cx - (sum + gap * (n - 1)) / 2;
+        // the larger sizes start 2 px higher; in the last row there is room below, so they stay clear of the row above
+        var ty = (page < 0 || (place == 1 && page == 1)) ? y : ((place == 1) ? y - 1 : y - 2);
+        var iy = (page == 1) ? y + 5 : ((page == 2 && place == 1) ? y + 1 : y);                    // icons level with the middle of the digits
+        for (var i = 0; i < n; i += 1) {
+            var it = items[i];
+            if (it[0] == IT_SEC) {
+                dc.drawText(x, y, fSmall, "SEC", Graphics.TEXT_JUSTIFY_LEFT);
+                secX = x + 26;                               // where onPartialUpdate redraws them
+                dc.drawText(secX, y, fSmall, it[1], Graphics.TEXT_JUSTIFY_LEFT);
+            } else {
+                if (it[0] == IT_WIND) {
+                    drawArrowSmall(dc, x + 5, iy + 5, wx[6]);
+                } else if (it[0] != 255) {
+                    drawIconBox(dc, it[0], x, iy, 11, 11);
+                }
+                dc.drawText(x + ((it[0] == 255) ? 0 : 14), ty, fSmall, it[3], Graphics.TEXT_JUSTIFY_LEFT);
+            }
+            x += it[2] + gap;
+            if (place == 2 && i < n - 1) {
+                for (var d = 1; d <= 11; d += 2) {
+                    dc.drawPoint(x - gap / 2 - 1, y + d);
+                }
+            }
+        }
+    }
+
     private function colWants(kind) {
-        return cfg[Cfg.COL1] == kind || cfg[Cfg.COL2] == kind || cfg[Cfg.COL3] == kind;
+        return cfg[Cfg.COL1] == kind || cfg[Cfg.COL2] == kind || cfg[Cfg.COL3] == kind
+            || Cfg.HALF[cfg[Cfg.L3_LEFT]] == kind || Cfg.HALF[cfg[Cfg.L3_RIGHT]] == kind;
     }
 
     // Average per slot over the span; null if there is no data at all.
@@ -2132,6 +2210,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
         fMinutes = null;
         minutesStyle = -1;
         fSmall = null;                               // all fonts go: the menu gets the room
+        wx = null;                                   // the weather summary too: onShow reads it from storage again
     }
 
     // Called by the app when settings change in the Garmin Connect app.
@@ -2150,7 +2229,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
         if (sunRead < 0) {
             readDevice();                                // the first values, while there is plenty of room
             updateSun();                                 // first start: the sun times, then the chart's history (its
-            rebuildChart();                              // buffers stay: the prayer tables are read before them)
+            rebuildChart();                              // buffers stay)
         } else {
             sunRead = Time.now().value() - 900;          // after the menu (or the widgets): sun times at the next quiet
             chartWait = 3;                               // moment (back to sleep); the chart two redraws after this one
@@ -2167,6 +2246,11 @@ class SolarFrontierView extends WatchUi.WatchFace {
         if (fSmall == null) {                            // first show, or after the settings menu freed them
             fSmall = WatchUi.loadResource(Rez.Fonts.Small);
         }
+        if (wx == null) {                                // freed for the menu: blank until onShow has read it again
+            wx = new [40];
+            wx[31] = 0;
+            wxTs = null;
+        }
         cfg = Cfg.loadAll();
         applyTheme();
         loadMinutesFont();
@@ -2179,7 +2263,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
     // background colour (see drawTime), so no second 41 px font has to be in memory.
     private function loadMinutesFont() as Void {
         var style = cfg[Cfg.MINUTES];
-        if (style == 0 && cfg[Cfg.THEME] == 1) {
+        if (style == 0 && cfg[Cfg.THEME] % 2 == 1) {
             style = 1;
         } else if (style == 3) {
             style = 0;
@@ -2193,7 +2277,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
         minutesStyle = style;
     }
     private function applyTheme() as Void {
-        var light = cfg[Cfg.THEME] == 1;
+        var light = cfg[Cfg.THEME] % 2 == 1;
         fg = light ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
         bg = light ? Graphics.COLOR_WHITE : Graphics.COLOR_BLACK;
     }
@@ -2269,14 +2353,13 @@ class SolarFrontierView extends WatchUi.WatchFace {
         stress = (v != null) ? v : stress;
         v = newest(Cfg.CH_BB);
         bodyBattery = (v != null) ? v : bodyBattery;
-        var rim = cfg[Cfg.LAYOUT] == 1;
-        if (rim && colWants(Cfg.CO_SPO2)) {
+        if (colWants(Cfg.CO_SPO2)) {
             v = newest(Cfg.CH_SPO2);
             spo2 = (v != null) ? v : spo2;
         } else {
             spo2 = null;
         }
-        if (lineShows(27) || (rim && colWants(33))) {
+        if (lineShows(27) || colWants(33)) {
             v = newest(Cfg.CH_TEMP);                     // (skipped or empty: the last value stays)
             watchTemp = (v != null) ? v : watchTemp;
         }
@@ -2304,7 +2387,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
     private function readWeatherAndSun() as Void {
         // Garmin weather: read every minute. With Open-Meteo selected only until its first forecast arrives (a new
         // install waits minutes for it), and not when a fetch failed: then the circle shows why.
-        if (cfg[Cfg.WX_SOURCE] == 1 && (wxTs != null || stored("wxErr") != null)) {
+        if (cfg[Cfg.WX_INTERVAL] != Cfg.WX_GARMIN && (wxTs != null || stored("wxErr") != null)) {
             return;
         }
         clearWeather();
@@ -2378,168 +2461,6 @@ class SolarFrontierView extends WatchUi.WatchFace {
                 sunsetText = "--:--";
             }
         }
-        updateFaith(n, tz, now, day);
-    }
-
-    // ------------------------------------------------------------ prayer times (beta)
-    // One tradition is chosen (setting FAITH); its day becomes one list of times (pray) and one date text (faithDate),
-    // shown by line 3, big text and the circle. What each tradition needs is data, not code: tools/faith_data.json
-    // lists its events, and is loaded only here, for a moment, so a tradition costs the running face nothing.
-
-    // Works out the day: with the sun times (updateSun), at midnight, at sunset and after a settings change.
-    private function updateFaith(n, tz, now, day) as Void {
-        var f = cfg[Cfg.FAITH];
-        faithKey = -1;
-        if (f > 0 && System.getSystemStats().freeMemory < 1800) {
-            return;                                      // no room for the tables now: keep the times, try next minute
-        }
-        faithKey = f;
-        pray = null;
-        faithDate = null;
-        if (f == 0) {
-            return;
-        }
-        var dn = dayNumber(day.year, day.month, day.day);
-        var month = -1;
-        if (f >= 5) {                                    // the Jewish date (5) changes at sunset
-            month = religiousDate((f == 5 && sunsetMin >= 0 && day.hour * 60 + day.min >= sunsetMin) ? dn + 1 : dn, (f == 5) ? 1 : 0);
-        }
-        // One text of 4-digit numbers (value + 2000; faithNum): a JSON table took 3 times the memory while it was read.
-        // Layout (tools/make_project.py): per option its first and last event, Fajr and Isha angle; the Rahu slot per
-        // weekday; the events; the Orthodox periods.
-        var e = WatchUi.loadResource(Rez.Strings.FE) as Lang.String;
-        if (f == 2 || f == 3) {
-            faithDate = isFast(dn, day, now, f == 3, e) ? "FAST DAY" : "NO FAST";
-            return;
-        }
-        if (sunriseMin < 0 && f != 1) {
-            return;                                      // no sunrise or sunset today, or no position yet
-        }
-        var p = [];
-        var last = faithNum(e, f * 16 + 4);
-        for (var i = faithNum(e, f * 16); i < last; i += 21) {   // an event: name, kind, a, b, when
-            var w = faithNum(e, i + 17);                 // 1..7 that weekday only, 20 Ramadan only, negative: except then
-            if (w != 0 && ((w.abs() == 20) ? month == 8 : day.day_of_week == w.abs()) != (w > 0)) {
-                continue;
-            }
-            var a = faithNum(e, i + 9);
-            var v = faithNum(e, i + 13);
-            var k = e.substring(i + 8, i + 9).toNumber();
-            if (a < 0 && k < 3) {
-                a = faithNum(e, f * 16 + 4 - 4 * a);     // the method's Fajr (-1) or Isha (-2) angle
-            }
-            if (k == 1 || k == 2) {
-                v = twilight(n, tz, a, k == 1);
-            } else if (k == 4) {
-                v = sunEvent(n, locLat, locLon, tz, false, (f > 12) ? -2 : -1);
-            } else if (k != 0) {                         // a 48ths of the daylight after sunrise, and b minutes
-                if (k == 5) {
-                    a += 6 * e.substring(day.day_of_week + 255, day.day_of_week + 256).toNumber();
-                }
-                v += sunriseMin + (sunsetMin - sunriseMin) * a / 48;
-            }
-            if (v != null) {
-                p.add(v);
-                p.add(cut(e, i));
-            }
-        }
-        pray = p;
-    }
-
-    // The number at place i of a prayer table, and the name there (up to its comma).
-    private function faithNum(e, i) {
-        return e.substring(i, i + 4).toNumber() - 2000;
-    }
-    private function cut(e, i) {
-        e = e.substring(i, i + 11);
-        return e.substring(0, e.find(","));
-    }
-
-    // When the sun is a tenths of a degree below the horizon, before sunrise or after sunset. Where it never gets that
-    // low (summer in the north) or only near midnight: the angle's share of the night (angle / 60), the usual rule.
-    private function twilight(n, tz, a, rising) {
-        var b = rising ? sunriseMin : sunsetMin;
-        var most = (1440 - sunsetMin + sunriseMin) * a / 600;
-        var t = sunEvent(n, locLat, locLon, tz, rising, 90 + a / 10.0);
-        var d = (t == null) ? most : (rising ? b - t : t - b);
-        if (d < 0) {
-            d += 1440;                                   // after midnight
-        }
-        if (d > most) {
-            d = most;
-        }
-        return rising ? ((b > d) ? b - d : 0) : b + d;
-    }
-
-    // Sets faithDate from the month lengths of the Umm al-Qura (which 0) or Jewish (1) calendar; returns the month (0..).
-    private function religiousDate(dn, which) {
-        // 26 month names of 11 characters, then the lengths: a hex digit per 4 months, 46 for the Umm al-Qura
-        var c = WatchUi.loadResource(Rez.Strings.FD) as Lang.String;
-        var d = dn - ((which == 0) ? 20620 : 20708);     // the first day of each list
-        var o = 286 + which * 46;
-        var end = (which == 0) ? 180 : 186;
-        var y = 5787;
-        var m = 0;
-        for (var i = 0; d >= 0 && i < end; i += 1) {
-            var len = 29 + ((c.substring(o + i / 4, o + i / 4 + 1).toNumberWithBase(16) >> (i % 4)) & 1);
-            var leap = which == 1 && (7 * y + 1) % 19 < 7;
-            if (d < len) {
-                // the Jewish list has ADAR 1 and ADAR 2 at 5 and 6, and the plain ADAR of ordinary years last
-                faithDate = (d + 1).format("%d") + " " + cut(c, 11 * (which * 12 + ((which == 0 || leap || m < 5) ? m : ((m == 5) ? 13 : m + 1))));
-                return m;
-            }
-            d -= len;
-            m += 1;
-            if (m == (leap ? 13 : 12)) {
-                m = 0;
-                y += 1;
-            }
-        }
-        return -1;                                       // before 2026 or after 2041
-    }
-
-    // Orthodox fast days (Romanian and Greek practice; the old calendar's fixed dates come 13 days later).
-    private function isFast(dn, day, now, old, r) {
-        var g = Gregorian.info(new Time.Moment(now.value() - (old ? 1123200 : 0)), Time.FORMAT_SHORT);
-        var y = day.year;                                // days since Orthodox Easter (Meeus, Julian calendar + 13 days)
-        var k = (19 * (y % 19) + 15) % 30;
-        k = k + (2 * (y % 4) + 4 * (y % 7) - k + 34) % 7 + 114;
-        // [ days since Easter, month * 100 + day ]; the Apostles' fast has one end in each: from Easter + 57 to 28 June
-        var x = [ dn - dayNumber(y, k / 31, k % 31 + 14), g.month * 100 + g.day ];
-        if (x[0] >= 57 && x[1] <= 628) {
-            return true;
-        }
-        for (var i = 893; i < r.length(); i += 10) {     // periods: fast (1) or free (0), which of the two, from, to
-            g = x[r.substring(i + 1, i + 2).toNumber()];
-            if (g >= faithNum(r, i + 2) && g <= faithNum(r, i + 6)) {
-                return r.substring(i, i + 1).equals("1");
-            }
-        }
-        return day.day_of_week == 4 || day.day_of_week == 6;   // otherwise Wednesdays and Fridays
-    }
-
-    // The next time: [ name, clock time, "-26M" left or "+5M" since it began, minutes left ]. After the day's last time: tomorrow's
-    // first. A time stays "next" for 15
-    // minutes after it begins, except the Jewish ones, which are mostly deadlines (Shema, candles): those go at
-    // once. Without times: the Orthodox fast or the date, or why (PRAYER SET UP: no tradition chosen; PRAYER NO GPS).
-    private function nextPrayer() {
-        if (pray == null) {
-            return (faithDate == null) ? [ (cfg[Cfg.FAITH] == 0) ? "SET UP" : "NO GPS", "PRAYER", "", 0 ]
-                : [ faithDate, "TODAY", "", 0 ];
-        }
-        var t = System.getClockTime();
-        var m = t.hour * 60 + t.min;
-        var i = 0;
-        var stay = (cfg[Cfg.FAITH] == 5) ? 0 : 15;
-        while (i < pray.size() && m >= pray[i] + stay) {
-            i += 2;
-        }
-        if (i == pray.size()) {
-            i = 0;                                       // tomorrow's first
-            m -= 1440;
-        }
-        m = pray[i] - m;
-        return [ pray[i + 1], clockText(pray[i] / 60 % 24, pray[i] % 60), ((m > 0) ? "-" : "+") + hm(m.abs()), m ];
     }
 
     // Pressure now, its 3-hour change and trend. The whole 3 hours (for the change, trend and storm alert)
@@ -2602,7 +2523,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
     // read): it is applied when a fetch arrives (weatherArrived, with the data already in memory) and when the
     // face is shown (onShow). Each minute only its age is checked.
     private function checkWeatherAge(nowSec) as Void {
-        if (cfg[Cfg.WX_SOURCE] != 1) {
+        if (cfg[Cfg.WX_INTERVAL] == Cfg.WX_GARMIN) {
             wxNote = null;
             return;
         }
@@ -2645,7 +2566,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
 
     // Applies a weather summary (from a fetch or from storage), or shows why there is none.
     private function loadWeather(o, nowSec) as Void {
-        if (cfg == null || cfg[Cfg.WX_SOURCE] != 1) {
+        if (cfg == null || cfg[Cfg.WX_INTERVAL] == Cfg.WX_GARMIN) {
             return;
         }
         var ts = (o instanceof Lang.Array && o.size() >= 40) ? o[0] : null;   // a summary (40 values), or an error number
@@ -2671,7 +2592,9 @@ class SolarFrontierView extends WatchUi.WatchFace {
         // a server error (5xx): fetch again in 5 minutes, until a success; without phone (-104) or position (-1)
         // stay at the normal interval, so a phone left behind does not wake the watch every 5 minutes
         wxRetry = (data instanceof Lang.Number) && data >= 500;
-        loadWeather(data, Time.now().value());
+        if (wx != null) {                                // (null: the menu is open; onShow reads what the app stored)
+            loadWeather(data, Time.now().value());
+        }
         lastMinute = -1;
     }
 
@@ -2772,16 +2695,14 @@ class SolarFrontierView extends WatchUi.WatchFace {
         var hu = h % 10;
         var mt = m / 10;
         var mu = m % 10;
-        // The colon sits at the centre. With one hour digit (12 hours, 1:38, 8:12) the whole time is centred on its
-        // ink instead, so it can shift a few px from one minute to the next (narrow digits such as 1).
+        // The whole time is centred on its ink, so the colon can shift a few px from one minute to the next (narrow
+        // digits such as 1). The original kept the colon in the middle with two hour digits, which put 11:59 to the right.
         var c = CX;
         var hx = c - half - 4 - ((two ? TimeInk.A[h / 10] + extra : 0) + TimeInk.X[hu] + TimeInk.W[hu] - 1);
         var mx = c + half + 4 - TimeInk.X[mt];
-        if (!two) {
-            c = CX - (hx + TimeInk.X[hu] + mx + TimeInk.A[mt] + extra + TimeInk.X[mu] + TimeInk.W[mu] - 1) / 2 + CX;
-            hx += c - CX;
-            mx += c - CX;
-        }
+        c = CX - (hx + TimeInk.X[two ? h / 10 : hu] + mx + TimeInk.A[mt] + extra + TimeInk.X[mu] + TimeInk.W[mu] - 1) / 2 + CX;
+        hx += c - CX;
+        mx += c - CX;
         if (extra == 0) {
             dc.drawText(hx, 74, fSmall, glyphs(4, h.format(two ? "%02d" : "%d")), Graphics.TEXT_JUSTIFY_LEFT);
             drawIcon(dc, (style == 1) ? Ic.K_DOT : Ic.K_SQ, c - 2, 86);   // colon: circles or squares
@@ -2824,7 +2745,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
         if (mode == Cfg.CM_SEC || mode == Cfg.CM_SEC_AOD) {
             // After a wrist raise with the dotted arc filling over the minute; at rest the digits alone with
             // Seconds AOD (onPartialUpdate keeps them running), else empty.
-            if (awake || (mode == Cfg.CM_SEC_AOD && secOk)) {
+            if (awake || mode == Cfg.CM_SEC_AOD) {
                 drawCircleSeconds(dc);
             }
             return;
@@ -2842,7 +2763,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
             // no forecast: the title, then why (NO DATA, NO GPS or the error number); with Garmin weather, the
             // source these two need (they come only from Open-Meteo)
             drawCentered(dc, (mode == Cfg.CM_NEXT3H) ? "+3H" : "TMRW", 6);
-            if (wxNote != null || cfg[Cfg.WX_SOURCE] == 1) {
+            if (wxNote != null || cfg[Cfg.WX_INTERVAL] != Cfg.WX_GARMIN) {
                 drawCentered(dc, (wxNote != null) ? wxNote : "NO DATA", cy + 6);
             } else {
                 drawCentered(dc, "OPEN", cy - 9);
@@ -2920,11 +2841,6 @@ class SolarFrontierView extends WatchUi.WatchFace {
             }
             drawCentered(dc, glyphs(0, (pressure == null) ? "--" : num(pressure / 100.0)), 23);
             drawCentered(dc, "HPA", 44);
-        } else if (mode == Cfg.CM_PRAY) {
-            var p = nextPrayer();                        // its time, its name, the time left (or since it began)
-            drawCentered(dc, p[1], 9);
-            drawCentered(dc, p[0], cy - 6);
-            drawCentered(dc, p[2], 42);
         } else if (mode == Cfg.CM_NOTIF) {
             drawIcon(dc, Ic.C_MAIL, cx - 8, 7);
             bigValue(dc, num(notifs), 21, "NEW", 45);
@@ -3100,9 +3016,6 @@ class SolarFrontierView extends WatchUi.WatchFace {
         var sinDec = 0.39782 * Math.sin(l * d2r);
         var dec = Math.asin(sinDec);
         var cosDec = Math.cos(dec);
-        if (zen < 0) {                                   // Asr: a shadow of -zen (1 or 2) object lengths more than at noon
-            zen = 90 - Math.atan(1.0 / (Math.tan((lat * d2r - dec).abs()) - zen)) / d2r;
-        }
         var cosH = (Math.cos(zen * d2r) - sinDec * Math.sin(lat * d2r)) / (cosDec * Math.cos(lat * d2r));
         if (cosH > 1.0 || cosH < -1.0) {
             return null;

@@ -2,7 +2,17 @@
 
 Store numbers and these build numbers may differ; each release here notes the build.
 
-## Fork: Solar Frontier AOD (29 December 2026)
+## Fork: Solar Frontier AOD, first update (29 December 2026)
+
+- Line 3 can show two short items side by side (Line 3: Two items, then Line 3 left and Line 3 right).
+- New row option Columns (1 to 3): the Chart layout's three columns in one row; columns set to Off leave no gap. In a row, one item is drawn large, two medium, three small; icons give way when the numbers are long.
+- Memory: the settings menu ran out of memory on the watch. The weather is let go while the menu is open, and the face is back at 34 settings: Gauge style is part of Theme (Dark or Light, bar gauges), Weather source and update interval are one setting. The fallback for an exceeded power budget is gone (measured: 1.2 ms of the 30 ms allowed).
+- The time is centred as a whole with two hour digits too (it was centred on the colon).
+- Settings menu: Rows layout comes before Chart layout and lists Column 1 to 3 itself while a row is set to Columns.
+- Removed: prayer times and religious dates, to make room (about 2 kB). Big text can show the week number and the temperature instead.
+- Defaults for new installs: line 3 week number and temperature; row 3 heart rate, altitude and rain chance.
+
+## Fork: Solar Frontier AOD, first release (29 December 2026)
 
 A modified version of Solar Frontier 1.10 by nihasaRO, under the same licence (GPL v3 or later).
 

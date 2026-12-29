@@ -1,4 +1,4 @@
-> **This is a modified, unofficial version** of [Solar Frontier](https://github.com/nihasaRO/SolarFrontier) by nihasaRO, changed on 29 December 2026 and shared under the same licence (GPL v3 or later). It adds always-on seconds, a plain heart rate row and extra values that can stay on; see [CHANGELOG.md](CHANGELOG.md) and [PRIVACY.md](PRIVACY.md). The rest of this page is the original's description.
+> **This is a modified, unofficial version** of [Solar Frontier](https://github.com/nihasaRO/SolarFrontier) by nihasaRO, changed on 29 December 2026 and shared under the same licence (GPL v3 or later). It adds always-on seconds, a plain heart rate row, split rows and extra values that can stay on, and leaves out the prayer times; see [CHANGELOG.md](CHANGELOG.md) and [PRIVACY.md](PRIVACY.md). The rest of this page is the original's description.
 
 # Solar Frontier (Instinct 3 Solar)
 
