@@ -1,3 +1,5 @@
+> **This is a modified, unofficial version** of [Solar Frontier](https://github.com/nihasaRO/SolarFrontier) by nihasaRO, changed on 29 December 2026 and shared under the same licence (GPL v3 or later). It adds always-on seconds, a plain heart rate row and extra values that can stay on; see [CHANGELOG.md](CHANGELOG.md) and [PRIVACY.md](PRIVACY.md). The rest of this page is the original's description.
+
 # Solar Frontier (Instinct 3 Solar)
 
 A watch face for the Instinct 3 Solar's 176 × 176, 1-bit MIP screen, fitted to the real visible panel. Two layouts in one app, chosen with the **Layout** setting: **Rows** (three progress rows) and **Chart** (three columns and a chart). `preview.png` shows both layouts in three states (normal, wrist raise, light theme); `preview-top.png` six top-slot combinations; `store/` the store images (cover-500.png, hero, eight screenshots).

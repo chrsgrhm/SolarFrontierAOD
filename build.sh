@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Builds bin/SolarFrontier.prg, for the Instinct 3 Solar by default (45 mm and 50 mm share one target).
+# Builds bin/SolarFrontierAOD.prg, for the Instinct 3 Solar by default (45 mm and 50 mm share one target).
 # Usage: ./build.sh                          (release build)
 #        ./build.sh --sim                    (build, then open it in the Connect IQ simulator)
 #        DEVICE=instinct2 ./build.sh --sim   (the same for the Instinct 2; or instinct2x for the Instinct 2X)
-#        ./build.sh --export                 (store package bin/SolarFrontier.iq with every device in manifest.xml)
+#        ./build.sh --export                 (store package bin/SolarFrontierAOD.iq with every device in manifest.xml)
 set -euo pipefail
 cd "$(dirname "$0")"
 
 DEVICE="${DEVICE:-instinct3solar45mm}"
-OUT="bin/SolarFrontier.prg"
+OUT="bin/SolarFrontierAOD.prg"
 KEY="${CONNECTIQ_DEVELOPER_KEY:-$HOME/.connectiq/developer_key.der}"
 
 # 1. Find the SDK: $CONNECTIQ_SDK, else the one selected in SDK Manager.
@@ -35,8 +35,8 @@ fi
 # 3. Compile.
 mkdir -p bin
 if [ "${1:-}" = "--export" ]; then
-  "$SDK/bin/monkeyc" -e -r -O 2z -f monkey.jungle -y "$KEY" -o "bin/SolarFrontier.iq"
-  echo "Exported bin/SolarFrontier.iq  ->  upload it at apps.garmin.com (Developer > Upload an app)"
+  "$SDK/bin/monkeyc" -e -r -O 2z -f monkey.jungle -y "$KEY" -o "bin/SolarFrontierAOD.iq"
+  echo "Exported bin/SolarFrontierAOD.iq  ->  upload it at apps.garmin.com (Developer > Upload an app)"
   exit 0
 fi
 "$SDK/bin/monkeyc" -r -O 2z -f monkey.jungle -d "$DEVICE" -y "$KEY" -o "$OUT"

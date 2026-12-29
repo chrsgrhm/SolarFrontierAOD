@@ -17,7 +17,7 @@
     <string id="st25" scope="settings">Layout &amp; look: Gauge style</string>
     <string id="so25_0" scope="settings">Bar</string>
     <string id="so25_1" scope="settings">Blocks</string>
-    <string id="st24" scope="settings">Layout &amp; look: Wrist raise extra values</string>
+    <string id="st24" scope="settings">Layout &amp; look: Extra values (wrist raise or always)</string>
     <string id="so24_0" scope="settings">Rows+gauges+chart</string>
     <string id="so24_1" scope="settings">Gauges+chart</string>
     <string id="so24_2" scope="settings">Rows+chart</string>
@@ -26,6 +26,13 @@
     <string id="so24_5" scope="settings">Gauges only</string>
     <string id="so24_6" scope="settings">Rows only</string>
     <string id="so24_7" scope="settings">Off</string>
+    <string id="so24_8" scope="settings">Always: rows+gauges+chart</string>
+    <string id="so24_9" scope="settings">Always: gauges+chart</string>
+    <string id="so24_10" scope="settings">Always: rows+chart</string>
+    <string id="so24_11" scope="settings">Always: chart only</string>
+    <string id="so24_12" scope="settings">Always: rows+gauges</string>
+    <string id="so24_13" scope="settings">Always: gauges only</string>
+    <string id="so24_14" scope="settings">Always: rows only</string>
     <string id="st32" scope="settings">Layout &amp; look: Rail (line under row 2)</string>
     <string id="so32_0" scope="settings">Seconds (wrist raise)</string>
     <string id="so32_1" scope="settings">Daylight gone</string>
@@ -45,6 +52,7 @@
     <string id="so32_15" scope="settings">Intensity min/day</string>
     <string id="so32_16" scope="settings">Air quality</string>
     <string id="so32_17" scope="settings">Off</string>
+    <string id="so32_18" scope="settings">Seconds AOD</string>
     <string id="st0" scope="settings">Top lines: Line 1 icon</string>
     <string id="so0_0" scope="settings">Moon</string>
     <string id="so0_1" scope="settings">Phone</string>
@@ -152,6 +160,7 @@
     <string id="so22_18" scope="settings">Days to full moon</string>
     <string id="so22_29" scope="settings">Days to new moon</string>
     <string id="so22_43" scope="settings">Seconds</string>
+    <string id="so22_54" scope="settings">Seconds AOD</string>
     <string id="so22_15" scope="settings">First/last light</string>
     <string id="so22_5" scope="settings">Altitude m/ft</string>
     <string id="so22_48" scope="settings">2nd time zone</string>
@@ -176,6 +185,7 @@
     <string id="so7_12" scope="settings">Pressure hPa+trend</string>
     <string id="so7_9" scope="settings">Next sunrise/set</string>
     <string id="so7_10" scope="settings">Moon</string>
+    <string id="so7_18" scope="settings">Seconds AOD</string>
     <string id="so7_16" scope="settings">Seconds (wrist raise)</string>
     <string id="so7_11" scope="settings">Altitude m/ft</string>
     <string id="so7_14" scope="settings">Battery days left</string>
@@ -502,6 +512,7 @@
     <string id="so2_16" scope="settings">Intensity min/day</string>
     <string id="so2_1" scope="settings">Intensity min/week</string>
     <string id="so2_8" scope="settings">Move alert level</string>
+    <string id="so2_18" scope="settings">Heart rate bpm</string>
     <string id="so2_2" scope="settings">Heart rate zone</string>
     <string id="so2_3" scope="settings">Body Battery</string>
     <string id="so2_4" scope="settings">Stress</string>
@@ -521,6 +532,7 @@
     <string id="so3_16" scope="settings">Intensity min/day</string>
     <string id="so3_1" scope="settings">Intensity min/week</string>
     <string id="so3_8" scope="settings">Move alert level</string>
+    <string id="so3_18" scope="settings">Heart rate bpm</string>
     <string id="so3_2" scope="settings">Heart rate zone</string>
     <string id="so3_3" scope="settings">Body Battery</string>
     <string id="so3_4" scope="settings">Stress</string>
@@ -540,6 +552,7 @@
     <string id="so4_16" scope="settings">Intensity min/day</string>
     <string id="so4_1" scope="settings">Intensity min/week</string>
     <string id="so4_8" scope="settings">Move alert level</string>
+    <string id="so4_18" scope="settings">Heart rate bpm</string>
     <string id="so4_2" scope="settings">Heart rate zone</string>
     <string id="so4_3" scope="settings">Body Battery</string>
     <string id="so4_4" scope="settings">Stress</string>

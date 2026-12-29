@@ -45,6 +45,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
     private const ROW_ICON_X = 28;
     private const ROW_BAR_X = 42;
     private const ROW_VALUE_R = 148; // values right-aligned here
+    private const SEC_X = 65;        // line 3 "SEC 42": where the digits start ("SEC " is 26 px, two digits up to 16)
 
     private var fg = Graphics.COLOR_WHITE;
     private var bg = Graphics.COLOR_BLACK;
@@ -98,6 +99,9 @@ class SolarFrontierView extends WatchUi.WatchFace {
     private var battDays;
     private var solarNow;
     private var awake = false;     // true for the few seconds after a wrist raise
+    private var secShown = -1;     // the second drawn last
+    private var secHold = false;   // just gone to rest: the extra redraw keeps that second (see seconds())
+    var secOk = true;              // false once the watch stopped the per-second updates (power budget)
     private var ctxWarn = false;   // the last Context message asks for action now (drawn boxed)
     private var chartWait = 0;     // redraws left before the chart is rebuilt after a menu (0: none pending)
     private var arcX;              // dotted-arc positions inside the subscreen
@@ -215,6 +219,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
         }
 
 
+        dc.clearClip();                              // (onPartialUpdate leaves its small area set)
         dc.setColor(bg, bg);
         dc.clear();
         dc.setColor(fg, Graphics.COLOR_TRANSPARENT);
@@ -246,11 +251,67 @@ class SolarFrontierView extends WatchUi.WatchFace {
             var y = ROW_Y + (3 - n) * ROW_PITCH / 2;
             for (var k = 0; k < 3; k += 1) {
                 if (cfg[Cfg.ROW1 + k] != Cfg.RW_OFF) {
-                    drawRow(dc, cfg[Cfg.ROW1 + k], y);
+                    // gauge numbers always on: three rows make room for them (the first 2 px lower, the second 1 px)
+                    drawRow(dc, cfg[Cfg.ROW1 + k], y + ((gv && n == 3 && cfg[Cfg.WRIST] >= 8) ? 2 - k : 0));
                     y += ROW_PITCH;
                 }
             }
         }
+    }
+
+    // Seconds AOD: at rest the watch calls this every second. Only the seconds are redrawn (the rail's bar, the digits in
+    // the circle and / or on line 3, wherever Seconds AOD is chosen); the rest of the face stays as the last full redraw left it.
+    function onPartialUpdate(dc as Dc) as Void {
+        if (awake || !secOk || behindMenu || skipOnce || fSmall == null) {
+            return;
+        }
+        secHold = false;
+        if (cfg[Cfg.SECS] == Cfg.SECS_AOD) {
+            // the rail's bar only grows during a minute, so nothing is cleared; the full redraw each minute resets it
+            var w = railValue() * 89 / 100 + 1;
+            dc.setClip(14, 46, w, 3);
+            dc.setColor(fg, Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(14, 46, w, 3);
+        }
+        if (cfg[Cfg.CIRCLE] == Cfg.CM_SEC_AOD) {
+            clearBox(dc, subCx - 16, subCy - 10, 32, 21);
+            drawCircleSeconds(dc);
+        }
+        if (cfg[Cfg.R3] == Cfg.R3_SEC_AOD) {
+            clearBox(dc, SEC_X, 55, 17, 13);
+            drawLineSeconds(dc);
+        }
+    }
+
+    private function clearBox(dc as Dc, x, y, w, h) as Void {
+        dc.setClip(x, y, w, h);
+        dc.setColor(bg, bg);
+        dc.clear();
+        dc.setColor(fg, Graphics.COLOR_TRANSPARENT);
+    }
+
+    // The second to draw. Going to rest redraws the face at once, between two ticks: showing the next second already
+    // there made it come early and then stand for almost two. So that redraw keeps the second shown (never across a
+    // new minute, and only when it is one behind); the first per-second update moves on.
+    private function seconds() {
+        var s = System.getClockTime().sec;
+        if (!secHold || s - secShown != 1) {
+            secShown = s;
+        }
+        return secShown;
+    }
+
+    private function secondsText() {
+        return seconds().format("%02d");
+    }
+
+    private function drawCircleSeconds(dc as Dc) as Void {
+        drawCentered(dc, glyphs(1, secondsText()), subCy - 10);
+    }
+
+    // Line 3: the digits start at a fixed place, so the label never moves and the redrawn area stays small.
+    private function drawLineSeconds(dc as Dc) as Void {
+        dc.drawText(SEC_X, 55, fSmall, secondsText(), Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     // What a redraw needs from the device settings and the system stats, read before anything is drawn. Both are
@@ -447,7 +508,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
         // "Rail shows"): the seconds after
         // a wrist raise (3 px bar, the face redraws every second then), or at all times daylight, the day, or one of
         // the line 2 bar's readings (1 px line); dots for the rest. Off or no value: the plain line.
-        drawRail(dc, railValue(), cfg[Cfg.SECS] == 0);
+        drawRail(dc, railValue(), cfg[Cfg.SECS] == 0 || cfg[Cfg.SECS] == Cfg.SECS_AOD);
 
         drawRow3(dc, now);
     }
@@ -554,8 +615,8 @@ class SolarFrontierView extends WatchUi.WatchFace {
     private function railValue() {
         var rs = cfg[Cfg.SECS];
         var cl = System.getClockTime();
-        if (rs == 0) {
-            return awake ? cl.sec * 100 / 59 : null;     // the seconds, only after a wrist raise
+        if (rs == 0 || rs == Cfg.SECS_AOD) {             // the seconds: after a wrist raise, or always (AOD)
+            return (awake || (rs != 0 && secOk)) ? seconds() * 100 / 59 : null;
         }
         if (rs >= 3) {                                   // the line 2 bar's readings, in its order (without its Off)
             rs -= 3;
@@ -634,6 +695,15 @@ class SolarFrontierView extends WatchUi.WatchFace {
             dc.drawText(x + 12, 55, fSmall, wt, Graphics.TEXT_JUSTIFY_LEFT);
             return;
         }
+        if (r3 == Cfg.R3_SEC_AOD) {
+            if (!awake && !secOk) {
+                r3 = Cfg.R3_SEC;                             // stopped by the watch: SEC --
+            } else {
+                dc.drawText(SEC_X - 26, 55, fSmall, "SEC", Graphics.TEXT_JUSTIFY_LEFT);
+                drawLineSeconds(dc);
+                return;
+            }
+        }
         var lt = line3Text(r3, now);
         var lw = dc.getTextWidthInPixels(lt, fSmall);
         x = ((r3 <= 6) ? 62 : 60) - lw / 2;
@@ -695,6 +765,14 @@ class SolarFrontierView extends WatchUi.WatchFace {
 
     private function drawRow(dc as Dc, kind, y) as Void {
         if (kind == Cfg.RW_OFF) {
+            return;
+        }
+        if (kind == Cfg.RW_HR_PLAIN) {
+            // heart rate alone: no zone bar, the icon and the number in the larger column digits, centred
+            var t = glyphs(2, num(hrNow));
+            var hx = CX - (16 + dc.getTextWidthInPixels(t, fSmall)) / 2;
+            drawIconBox(dc, Ic.I_HEART, hx, y, 11, 11);
+            dc.drawText(hx + 16, y - 2, fSmall, t, Graphics.TEXT_JUSTIFY_LEFT);
             return;
         }
         drawIconBox(dc, Ic.ROW[kind], ROW_ICON_X, y, 11, 11);
@@ -1578,7 +1656,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
                 }
             }
         }
-        if (awake && (cfg[Cfg.WRIST] & 4) == 0 && chartBars != null) {
+        if (details(4) && chartBars != null) {
             // wrist raise: lowest value at the left edge, highest at the right edge, in the space beside the
             // chart (rows 146-153); they only overlap the outermost bars, on cleared patches
             var loT = glyphs(3, chartText(chartLo));
@@ -1999,6 +2077,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
     // Wrist raise: the watch redraws every second for a few seconds; show exact values meanwhile.
     function onExitSleep() as Void {
         awake = true;
+        secHold = false;
         if (fSmall != null) {
             readOutside();                               // fresh gauge values the moment the wrist is raised
         }
@@ -2007,6 +2086,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
 
     function onEnterSleep() as Void {
         awake = false;
+        secHold = true;
         behindMenu = false;                              // safety net: the watch went idle, so no menu is in use
         if (fSmall != null && (cSum == null || cKey != cfg[Cfg.CHART] || cStale)) {
             rebuildChart();                              // never recreate chart buffers while settings are open
@@ -2022,12 +2102,18 @@ class SolarFrontierView extends WatchUi.WatchFace {
 
     // Wrist-raise details, switched on or off per layout in the settings.
     private function detailsRows() {
-        return awake && (cfg[Cfg.WRIST] & 1) == 0;       // Rows layout: percent of goal, heart-rate zone
+        return details(1);       // Rows layout: percent of goal, heart-rate zone
     }
 
     // Chart layout on wrist raise: side-gauge values (bit 2) and the chart's min / max (bit 4), each on its own.
     private function detailsGauges() {
-        return awake && (cfg[Cfg.WRIST] & 2) == 0;
+        return details(2);
+    }
+
+    // The extra values of one part (bit 1, 2 or 4) show now: after a wrist raise, or always (bit 8).
+    private function details(bit) {
+        var v = cfg[Cfg.WRIST];
+        return (awake || v >= 8) && (v & bit) == 0;
     }
 
 
@@ -2735,11 +2821,11 @@ class SolarFrontierView extends WatchUi.WatchFace {
         if (mode == Cfg.CM_OFF) {
             return;
         }
-        if (mode == Cfg.CM_SEC) {
-            // Seconds only after a wrist raise (the face redraws every second then); at rest the circle stays
-            // empty, so there is no redraw every second while the watch rests. The dotted arc fills over the minute.
-            if (awake) {
-                drawCentered(dc, glyphs(1, clock.sec.format("%02d")), subCy - 10);
+        if (mode == Cfg.CM_SEC || mode == Cfg.CM_SEC_AOD) {
+            // After a wrist raise with the dotted arc filling over the minute; at rest the digits alone with
+            // Seconds AOD (onPartialUpdate keeps them running), else empty.
+            if (awake || (mode == Cfg.CM_SEC_AOD && secOk)) {
+                drawCircleSeconds(dc);
             }
             return;
         }
@@ -2874,7 +2960,7 @@ class SolarFrontierView extends WatchUi.WatchFace {
 
     // What the arc shows in each circle mode (null: no arc).
     private function arcValue(mode, now, clock) {
-        if (mode == Cfg.CM_SEC) {
+        if (mode == Cfg.CM_SEC || mode == Cfg.CM_SEC_AOD) {
             return awake ? clock.sec * 100 / 59 : null;  // the arc fills over the minute
         }
         if (mode == Cfg.CM_BB) {

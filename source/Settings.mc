@@ -30,7 +30,8 @@ module Cfg {
     const R2_RAMP = 21;        // solar, battery, Body Battery, stress, steps goal, intensity goal, HR zone, off, ...
     const R3 = 22;             // line 3: next sun, both sun times, time zone, pressure, high/low, altitude, steps, ...
     const TIMEFMT = 23;        // watch setting, 24 hours, 12 hours, 12 hours with a leading zero
-    const WRIST = 24;          // wrist raise detail bits: 1 = Rows details off, 2 = side-gauge values off, 4 = chart min/max off
+    const WRIST = 24;          // wrist raise detail bits: 1 = Rows details off, 2 = side-gauge values off, 4 = chart min/max off,
+                               // 8 = always shown, not only after a wrist raise
     const GAUGE_STYLE = 25;    // side gauges: 0 bar (Enduro style), 1 blocks
     const CD_DAY = 26;         // countdown target date and time
     const CD_MONTH = 27;
@@ -39,7 +40,8 @@ module Cfg {
     const INT_GOAL = 30;       // daily intensity goal: 0 auto (weekly goal / 7), then 15, 20, 30, 45, 60, 90 min
     const BIG = 31;            // Chart layout "Big text" (Chart shows option 25): which line-3 metric, same list
     const SECS = 32;           // the rail: 0 seconds after a wrist raise, 1 daylight, 2 the day, 3..16 the line 2
-                               // bar's readings (without its Off), 17 off
+                               // bar's readings (without its Off), 17 off, 18 seconds that keep running at rest
+    const SECS_AOD = 18;
     const FAITH = 33;          // prayer times: 0 off, 1 Angelus, 2 / 3 Orthodox fasts (new / old calendar), 4 Hindu, 5 Jewish,
                                // 6.. Muslim, one per calculation method, 13.. with the Hanafi Asr (tools/faith_data.json)
     const COUNT = 34;          // (35 made Garmin's own table of settings jump from 0.7 to 1.2 kB of the face's memory)
@@ -55,6 +57,7 @@ module Cfg {
     const RW_SOLAR = 7;
     const RW_MOVE = 8;
     const RW_DAYLIGHT = 9;
+    const RW_HR_PLAIN = 18;    // heart rate as a number, without the zone bar
 
     // gauge options (Rim layout)
     const GA_STRESS = 0;
@@ -75,6 +78,8 @@ module Cfg {
     const R2V_OFF = 7;
     const R2R_OFF = 7;
     const R3_OFF = 24;
+    const R3_SEC = 43;
+    const R3_SEC_AOD = 54;     // seconds that keep running at rest (line 3 only, not big text)
     const RW_OFF = 10;
     const CO_OFF = 29;
     const CM_OFF = 15;
@@ -122,14 +127,15 @@ module Cfg {
     const CM_NOTIF = 13;
     const CM_BATTERY = 14;
     const CM_PRAY = 17;            // the next prayer time (beta)
+    const CM_SEC_AOD = 18;         // seconds that keep running at rest
     const CM_SEC = 16;             // seconds after a wrist raise (after Off, so stored values keep their meaning)
 
     // weather update intervals in minutes, matching the WX_INTERVAL options
     const WX_MINUTES = [ 15, 20, 30, 45, 60, 5, 10 ]b;        // options 5 and 6 appended; shown in order of minutes
     const L1 = [ 3, 4, 5, 6, 10, 11, 13, 15, 16, 18, 21, 25, 26, 27, 33, 34, 48 ]b;    // line 1 text options 3.. -> line-3 metric
 
-    const DEFAULTS = [ 0, 0, 0, 1, 2, 0, 0, 0, 0, 1, 2, 2, 1, 0, 1, 1, 0, 12, 1, 0, 0, 0, 47, 0, 7, 1, 24, 11, 0, 36, 0, 4, 0, 0 ]b;
-    const COUNTS = [ 8, 7, 18, 18, 18, 2, 4, 18, 37, 2, 7, 3, 2, 17, 17, 50, 50, 50, 26, 20, 8, 15, 54, 4, 8, 2, 31, 12, 21, 96, 7, 54, 18, 16 ]b;
+    const DEFAULTS = [ 0, 0, 0, 1, 18, 0, 0, 0, 0, 1, 2, 2, 0, 0, 1, 1, 0, 12, 1, 0, 0, 0, 47, 0, 13, 1, 24, 11, 0, 36, 0, 4, 18, 0 ]b;
+    const COUNTS = [ 8, 7, 19, 19, 19, 2, 4, 19, 37, 2, 7, 3, 2, 17, 17, 50, 50, 50, 26, 20, 8, 15, 55, 4, 15, 2, 31, 12, 21, 96, 7, 54, 19, 16 ]b;
 
     // (the menu's groups live in SettingsMenu.mc, so they take memory only while the menu is open)
 

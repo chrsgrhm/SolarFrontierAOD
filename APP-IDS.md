@@ -9,3 +9,5 @@ The id in manifest.xml decides which store listing a build belongs to.
 
 The project in this folder always carries the LIVE id. Beta builds are made as copies with the BETA id and the BETA name.
 Before uploading, check the id in manifest.xml against this table.
+
+This fork (Solar Frontier AOD) uses its own id, `ee927837-1b9c-4507-b580-34ad69cafde9`, so it installs beside the original.

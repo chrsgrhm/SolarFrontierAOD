@@ -3,7 +3,7 @@
     xmlns:iq="http://www.garmin.com/xml/connectiq"
     version="3">
     <iq:application
-        id="2f4153bb-b3f0-449b-89c4-79a7d1ae985c"
+        id="ee927837-1b9c-4507-b580-34ad69cafde9"
         type="watchface"
         name="@Strings.AppName"
         entry="SolarFrontierApp"

@@ -2,6 +2,18 @@
 
 Store numbers and these build numbers may differ; each release here notes the build.
 
+## Fork: Solar Frontier AOD (29 December 2026)
+
+A modified version of Solar Frontier 1.10 by nihasaRO, under the same licence (GPL v3 or later).
+
+- New option Seconds AOD in Rail shows, Circle shows and Line 3: seconds keep running at rest. Only the bar or the two digits are redrawn each second.
+- Extra values (gauge numbers, % of goal, chart range) can always show, not only after a wrist raise.
+- New row option Heart rate bpm: the number alone, larger and centred, without the zone bar.
+- Seconds AOD: no early tick followed by a long one when the watch goes back to rest.
+- Nothing removed.
+- Defaults: Rows layout, row 3 Heart rate bpm, rail Seconds AOD, gauge numbers always.
+- Own app id and name.
+
 ## 1.10
 
 Store release: the code of beta 9. Everything below down to 1.9.27 (which was not released) is new for users of 1.9.26. Measured in the simulator: 57.5 kB peak with the default setup, 58.5 to 58.7 kB in the heaviest ones after changing a setting on the watch, of 59.9 kB.

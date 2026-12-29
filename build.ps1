@@ -1,13 +1,13 @@
-# Builds bin\SolarFrontier.prg, for the Instinct 3 Solar by default (45 mm and 50 mm share one target).
+# Builds bin\SolarFrontierAOD.prg, for the Instinct 3 Solar by default (45 mm and 50 mm share one target).
 # Usage:  .\build.ps1                      (release build)
 #         .\build.ps1 -Sim                 (build, then open it in the Connect IQ simulator)
 #         .\build.ps1 -Device instinct2 -Sim   (the same for the Instinct 2; or instinct2x for the Instinct 2X)
-#         .\build.ps1 -Export              (store package bin\SolarFrontier.iq with every device in manifest.xml)
+#         .\build.ps1 -Export              (store package bin\SolarFrontierAOD.iq with every device in manifest.xml)
 param([switch]$Sim, [switch]$Export, [string]$Device = "instinct3solar45mm")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
-$Out = "bin\SolarFrontier.prg"
+$Out = "bin\SolarFrontierAOD.prg"
 $Key = if ($env:CONNECTIQ_DEVELOPER_KEY) { $env:CONNECTIQ_DEVELOPER_KEY } else { Join-Path $env:USERPROFILE ".connectiq\developer_key.der" }
 
 # 1. Find the SDK: $env:CONNECTIQ_SDK, else the one selected in SDK Manager.
@@ -35,9 +35,9 @@ if (-not (Test-Path $Key)) {
 # 3. Compile.
 New-Item -ItemType Directory -Force -Path "bin" | Out-Null
 if ($Export) {
-  & (Join-Path $Sdk "bin\monkeyc.bat") -e -r -O 2z -f monkey.jungle -y $Key -o "bin\SolarFrontier.iq"
+  & (Join-Path $Sdk "bin\monkeyc.bat") -e -r -O 2z -f monkey.jungle -y $Key -o "bin\SolarFrontierAOD.iq"
   if ($LASTEXITCODE -ne 0) { throw "Export failed (exit code $LASTEXITCODE)." }
-  Write-Host "Exported bin\SolarFrontier.iq  ->  upload it at apps.garmin.com (Developer > Upload an app)" -ForegroundColor Green
+  Write-Host "Exported bin\SolarFrontierAOD.iq  ->  upload it at apps.garmin.com (Developer > Upload an app)" -ForegroundColor Green
   return
 }
 & (Join-Path $Sdk "bin\monkeyc.bat") -r -O 2z -f monkey.jungle -d $Device -y $Key -o $Out
