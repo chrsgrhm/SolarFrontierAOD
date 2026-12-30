@@ -4,7 +4,7 @@ Replace YOUR-GITHUB-LINK (three times) before you paste.
 
 ## Description
 
-SECONDS, ALWAYS ON.
+ONE FACE, SET UP YOUR WAY.
 An unofficial, modified version of Solar Frontier by nihasaRO, for the Instinct 3 Solar (45 and 50 mm). Not affiliated with or endorsed by the original author or Garmin.
 
 WHAT THIS VERSION ADDS
@@ -49,6 +49,7 @@ NEW
 
 IMPROVED
 - The time is now centered with two-digit hours too.
+- Battery days left is easier to read.
 - Simpler settings: gauge style is now part of Theme, and the weather source and update time are one setting.
 - Lower memory use.
 
