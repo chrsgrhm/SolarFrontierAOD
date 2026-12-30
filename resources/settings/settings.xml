@@ -30,52 +30,52 @@
         </setting>
         <setting propertyKey="@Properties.k24" title="@Strings.st24">
             <settingConfig type="list">
-                <listEntry value="0">@Strings.so24_0</listEntry>
-                <listEntry value="1">@Strings.so24_1</listEntry>
-                <listEntry value="2">@Strings.so24_2</listEntry>
-                <listEntry value="3">@Strings.so24_3</listEntry>
-                <listEntry value="4">@Strings.so24_4</listEntry>
-                <listEntry value="5">@Strings.so24_5</listEntry>
-                <listEntry value="6">@Strings.so24_6</listEntry>
                 <listEntry value="7">@Strings.so24_7</listEntry>
-                <listEntry value="8">@Strings.so24_8</listEntry>
-                <listEntry value="9">@Strings.so24_9</listEntry>
-                <listEntry value="10">@Strings.so24_10</listEntry>
-                <listEntry value="11">@Strings.so24_11</listEntry>
-                <listEntry value="12">@Strings.so24_12</listEntry>
                 <listEntry value="13">@Strings.so24_13</listEntry>
                 <listEntry value="14">@Strings.so24_14</listEntry>
+                <listEntry value="11">@Strings.so24_11</listEntry>
+                <listEntry value="12">@Strings.so24_12</listEntry>
+                <listEntry value="9">@Strings.so24_9</listEntry>
+                <listEntry value="10">@Strings.so24_10</listEntry>
+                <listEntry value="8">@Strings.so24_8</listEntry>
+                <listEntry value="5">@Strings.so24_5</listEntry>
+                <listEntry value="6">@Strings.so24_6</listEntry>
+                <listEntry value="3">@Strings.so24_3</listEntry>
+                <listEntry value="4">@Strings.so24_4</listEntry>
+                <listEntry value="1">@Strings.so24_1</listEntry>
+                <listEntry value="2">@Strings.so24_2</listEntry>
+                <listEntry value="0">@Strings.so24_0</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k32" title="@Strings.st32">
             <settingConfig type="list">
+                <listEntry value="17">@Strings.so32_17</listEntry>
+                <listEntry value="18">@Strings.so32_18</listEntry>
                 <listEntry value="0">@Strings.so32_0</listEntry>
-                <listEntry value="1">@Strings.so32_1</listEntry>
-                <listEntry value="2">@Strings.so32_2</listEntry>
-                <listEntry value="3">@Strings.so32_3</listEntry>
-                <listEntry value="4">@Strings.so32_4</listEntry>
-                <listEntry value="5">@Strings.so32_5</listEntry>
-                <listEntry value="6">@Strings.so32_6</listEntry>
                 <listEntry value="7">@Strings.so32_7</listEntry>
+                <listEntry value="15">@Strings.so32_15</listEntry>
                 <listEntry value="8">@Strings.so32_8</listEntry>
                 <listEntry value="9">@Strings.so32_9</listEntry>
+                <listEntry value="5">@Strings.so32_5</listEntry>
+                <listEntry value="6">@Strings.so32_6</listEntry>
                 <listEntry value="10">@Strings.so32_10</listEntry>
                 <listEntry value="11">@Strings.so32_11</listEntry>
                 <listEntry value="12">@Strings.so32_12</listEntry>
-                <listEntry value="13">@Strings.so32_13</listEntry>
                 <listEntry value="14">@Strings.so32_14</listEntry>
-                <listEntry value="15">@Strings.so32_15</listEntry>
                 <listEntry value="16">@Strings.so32_16</listEntry>
-                <listEntry value="17">@Strings.so32_17</listEntry>
-                <listEntry value="18">@Strings.so32_18</listEntry>
+                <listEntry value="1">@Strings.so32_1</listEntry>
+                <listEntry value="2">@Strings.so32_2</listEntry>
+                <listEntry value="3">@Strings.so32_3</listEntry>
+                <listEntry value="13">@Strings.so32_13</listEntry>
+                <listEntry value="4">@Strings.so32_4</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k0" title="@Strings.st0">
             <settingConfig type="list">
+                <listEntry value="3">@Strings.so0_3</listEntry>
                 <listEntry value="0">@Strings.so0_0</listEntry>
                 <listEntry value="1">@Strings.so0_1</listEntry>
                 <listEntry value="2">@Strings.so0_2</listEntry>
-                <listEntry value="3">@Strings.so0_3</listEntry>
                 <listEntry value="4">@Strings.so0_4</listEntry>
                 <listEntry value="5">@Strings.so0_5</listEntry>
                 <listEntry value="6">@Strings.so0_6</listEntry>
@@ -84,26 +84,26 @@
         </setting>
         <setting propertyKey="@Properties.k19" title="@Strings.st19">
             <settingConfig type="list">
+                <listEntry value="2">@Strings.so19_2</listEntry>
                 <listEntry value="0">@Strings.so19_0</listEntry>
                 <listEntry value="6">@Strings.so19_6</listEntry>
                 <listEntry value="15">@Strings.so19_15</listEntry>
                 <listEntry value="13">@Strings.so19_13</listEntry>
                 <listEntry value="17">@Strings.so19_17</listEntry>
-                <listEntry value="1">@Strings.so19_1</listEntry>
+                <listEntry value="7">@Strings.so19_7</listEntry>
                 <listEntry value="4">@Strings.so19_4</listEntry>
                 <listEntry value="18">@Strings.so19_18</listEntry>
-                <listEntry value="7">@Strings.so19_7</listEntry>
                 <listEntry value="8">@Strings.so19_8</listEntry>
+                <listEntry value="1">@Strings.so19_1</listEntry>
                 <listEntry value="11">@Strings.so19_11</listEntry>
                 <listEntry value="14">@Strings.so19_14</listEntry>
                 <listEntry value="3">@Strings.so19_3</listEntry>
+                <listEntry value="10">@Strings.so19_10</listEntry>
                 <listEntry value="9">@Strings.so19_9</listEntry>
                 <listEntry value="12">@Strings.so19_12</listEntry>
-                <listEntry value="10">@Strings.so19_10</listEntry>
                 <listEntry value="5">@Strings.so19_5</listEntry>
                 <listEntry value="19">@Strings.so19_19</listEntry>
                 <listEntry value="16">@Strings.so19_16</listEntry>
-                <listEntry value="2">@Strings.so19_2</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k1" title="@Strings.st1">
@@ -119,6 +119,7 @@
         </setting>
         <setting propertyKey="@Properties.k20" title="@Strings.st20">
             <settingConfig type="list">
+                <listEntry value="7">@Strings.so20_7</listEntry>
                 <listEntry value="5">@Strings.so20_5</listEntry>
                 <listEntry value="6">@Strings.so20_6</listEntry>
                 <listEntry value="2">@Strings.so20_2</listEntry>
@@ -126,11 +127,11 @@
                 <listEntry value="0">@Strings.so20_0</listEntry>
                 <listEntry value="1">@Strings.so20_1</listEntry>
                 <listEntry value="4">@Strings.so20_4</listEntry>
-                <listEntry value="7">@Strings.so20_7</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k21" title="@Strings.st21">
             <settingConfig type="list">
+                <listEntry value="7">@Strings.so21_7</listEntry>
                 <listEntry value="4">@Strings.so21_4</listEntry>
                 <listEntry value="13">@Strings.so21_13</listEntry>
                 <listEntry value="5">@Strings.so21_5</listEntry>
@@ -145,23 +146,25 @@
                 <listEntry value="0">@Strings.so21_0</listEntry>
                 <listEntry value="11">@Strings.so21_11</listEntry>
                 <listEntry value="1">@Strings.so21_1</listEntry>
-                <listEntry value="7">@Strings.so21_7</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k22" title="@Strings.st22">
             <settingConfig type="list">
+                <listEntry value="24">@Strings.so22_24</listEntry>
+                <listEntry value="50">@Strings.so22_50</listEntry>
+                <listEntry value="47">@Strings.so22_47</listEntry>
+                <listEntry value="49">@Strings.so22_49</listEntry>
+                <listEntry value="43">@Strings.so22_43</listEntry>
                 <listEntry value="6">@Strings.so22_6</listEntry>
                 <listEntry value="26">@Strings.so22_26</listEntry>
                 <listEntry value="37">@Strings.so22_37</listEntry>
                 <listEntry value="21">@Strings.so22_21</listEntry>
                 <listEntry value="33">@Strings.so22_33</listEntry>
-                <listEntry value="2">@Strings.so22_2</listEntry>
-                <listEntry value="47">@Strings.so22_47</listEntry>
-                <listEntry value="50">@Strings.so22_50</listEntry>
-                <listEntry value="4">@Strings.so22_4</listEntry>
-                <listEntry value="34">@Strings.so22_34</listEntry>
+                <listEntry value="51">@Strings.so22_51</listEntry>
                 <listEntry value="10">@Strings.so22_10</listEntry>
                 <listEntry value="42">@Strings.so22_42</listEntry>
+                <listEntry value="4">@Strings.so22_4</listEntry>
+                <listEntry value="34">@Strings.so22_34</listEntry>
                 <listEntry value="11">@Strings.so22_11</listEntry>
                 <listEntry value="9">@Strings.so22_9</listEntry>
                 <listEntry value="8">@Strings.so22_8</listEntry>
@@ -169,6 +172,9 @@
                 <listEntry value="19">@Strings.so22_19</listEntry>
                 <listEntry value="36">@Strings.so22_36</listEntry>
                 <listEntry value="40">@Strings.so22_40</listEntry>
+                <listEntry value="39">@Strings.so22_39</listEntry>
+                <listEntry value="41">@Strings.so22_41</listEntry>
+                <listEntry value="2">@Strings.so22_2</listEntry>
                 <listEntry value="7">@Strings.so22_7</listEntry>
                 <listEntry value="45">@Strings.so22_45</listEntry>
                 <listEntry value="46">@Strings.so22_46</listEntry>
@@ -180,118 +186,112 @@
                 <listEntry value="35">@Strings.so22_35</listEntry>
                 <listEntry value="32">@Strings.so22_32</listEntry>
                 <listEntry value="38">@Strings.so22_38</listEntry>
-                <listEntry value="39">@Strings.so22_39</listEntry>
-                <listEntry value="41">@Strings.so22_41</listEntry>
                 <listEntry value="3">@Strings.so22_3</listEntry>
                 <listEntry value="44">@Strings.so22_44</listEntry>
                 <listEntry value="28">@Strings.so22_28</listEntry>
                 <listEntry value="0">@Strings.so22_0</listEntry>
                 <listEntry value="1">@Strings.so22_1</listEntry>
-                <listEntry value="12">@Strings.so22_12</listEntry>
-                <listEntry value="13">@Strings.so22_13</listEntry>
+                <listEntry value="15">@Strings.so22_15</listEntry>
+                <listEntry value="52">@Strings.so22_52</listEntry>
                 <listEntry value="14">@Strings.so22_14</listEntry>
+                <listEntry value="13">@Strings.so22_13</listEntry>
+                <listEntry value="12">@Strings.so22_12</listEntry>
                 <listEntry value="17">@Strings.so22_17</listEntry>
                 <listEntry value="18">@Strings.so22_18</listEntry>
                 <listEntry value="29">@Strings.so22_29</listEntry>
-                <listEntry value="43">@Strings.so22_43</listEntry>
-                <listEntry value="49">@Strings.so22_49</listEntry>
-                <listEntry value="15">@Strings.so22_15</listEntry>
                 <listEntry value="5">@Strings.so22_5</listEntry>
+                <listEntry value="53">@Strings.so22_53</listEntry>
                 <listEntry value="48">@Strings.so22_48</listEntry>
                 <listEntry value="20">@Strings.so22_20</listEntry>
                 <listEntry value="27">@Strings.so22_27</listEntry>
-                <listEntry value="24">@Strings.so22_24</listEntry>
-                <listEntry value="51">@Strings.so22_51</listEntry>
-                <listEntry value="52">@Strings.so22_52</listEntry>
-                <listEntry value="53">@Strings.so22_53</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k9" title="@Strings.st9">
             <settingConfig type="list">
-                <listEntry value="0">@Strings.so9_0</listEntry>
-                <listEntry value="1">@Strings.so9_1</listEntry>
-                <listEntry value="2">@Strings.so9_2</listEntry>
                 <listEntry value="3">@Strings.so9_3</listEntry>
-                <listEntry value="4">@Strings.so9_4</listEntry>
-                <listEntry value="5">@Strings.so9_5</listEntry>
+                <listEntry value="2">@Strings.so9_2</listEntry>
+                <listEntry value="0">@Strings.so9_0</listEntry>
                 <listEntry value="6">@Strings.so9_6</listEntry>
                 <listEntry value="7">@Strings.so9_7</listEntry>
                 <listEntry value="8">@Strings.so9_8</listEntry>
-                <listEntry value="9">@Strings.so9_9</listEntry>
-                <listEntry value="10">@Strings.so9_10</listEntry>
+                <listEntry value="4">@Strings.so9_4</listEntry>
+                <listEntry value="5">@Strings.so9_5</listEntry>
                 <listEntry value="11">@Strings.so9_11</listEntry>
                 <listEntry value="12">@Strings.so9_12</listEntry>
+                <listEntry value="9">@Strings.so9_9</listEntry>
+                <listEntry value="10">@Strings.so9_10</listEntry>
+                <listEntry value="27">@Strings.so9_27</listEntry>
+                <listEntry value="1">@Strings.so9_1</listEntry>
                 <listEntry value="13">@Strings.so9_13</listEntry>
-                <listEntry value="14">@Strings.so9_14</listEntry>
                 <listEntry value="15">@Strings.so9_15</listEntry>
+                <listEntry value="14">@Strings.so9_14</listEntry>
                 <listEntry value="16">@Strings.so9_16</listEntry>
                 <listEntry value="17">@Strings.so9_17</listEntry>
                 <listEntry value="18">@Strings.so9_18</listEntry>
                 <listEntry value="19">@Strings.so9_19</listEntry>
                 <listEntry value="20">@Strings.so9_20</listEntry>
                 <listEntry value="21">@Strings.so9_21</listEntry>
+                <listEntry value="24">@Strings.so9_24</listEntry>
                 <listEntry value="22">@Strings.so9_22</listEntry>
                 <listEntry value="23">@Strings.so9_23</listEntry>
-                <listEntry value="24">@Strings.so9_24</listEntry>
                 <listEntry value="25">@Strings.so9_25</listEntry>
-                <listEntry value="26">@Strings.so9_26</listEntry>
-                <listEntry value="27">@Strings.so9_27</listEntry>
                 <listEntry value="28">@Strings.so9_28</listEntry>
+                <listEntry value="26">@Strings.so9_26</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k25" title="@Strings.st25">
             <settingConfig type="list">
-                <listEntry value="0">@Strings.so25_0</listEntry>
-                <listEntry value="1">@Strings.so25_1</listEntry>
-                <listEntry value="2">@Strings.so25_2</listEntry>
                 <listEntry value="3">@Strings.so25_3</listEntry>
-                <listEntry value="4">@Strings.so25_4</listEntry>
-                <listEntry value="5">@Strings.so25_5</listEntry>
+                <listEntry value="2">@Strings.so25_2</listEntry>
+                <listEntry value="0">@Strings.so25_0</listEntry>
                 <listEntry value="6">@Strings.so25_6</listEntry>
                 <listEntry value="7">@Strings.so25_7</listEntry>
                 <listEntry value="8">@Strings.so25_8</listEntry>
-                <listEntry value="9">@Strings.so25_9</listEntry>
-                <listEntry value="10">@Strings.so25_10</listEntry>
+                <listEntry value="4">@Strings.so25_4</listEntry>
+                <listEntry value="5">@Strings.so25_5</listEntry>
                 <listEntry value="11">@Strings.so25_11</listEntry>
                 <listEntry value="12">@Strings.so25_12</listEntry>
+                <listEntry value="9">@Strings.so25_9</listEntry>
+                <listEntry value="10">@Strings.so25_10</listEntry>
+                <listEntry value="27">@Strings.so25_27</listEntry>
+                <listEntry value="1">@Strings.so25_1</listEntry>
                 <listEntry value="13">@Strings.so25_13</listEntry>
-                <listEntry value="14">@Strings.so25_14</listEntry>
                 <listEntry value="15">@Strings.so25_15</listEntry>
+                <listEntry value="14">@Strings.so25_14</listEntry>
                 <listEntry value="16">@Strings.so25_16</listEntry>
                 <listEntry value="17">@Strings.so25_17</listEntry>
                 <listEntry value="18">@Strings.so25_18</listEntry>
                 <listEntry value="19">@Strings.so25_19</listEntry>
                 <listEntry value="20">@Strings.so25_20</listEntry>
                 <listEntry value="21">@Strings.so25_21</listEntry>
+                <listEntry value="24">@Strings.so25_24</listEntry>
                 <listEntry value="22">@Strings.so25_22</listEntry>
                 <listEntry value="23">@Strings.so25_23</listEntry>
-                <listEntry value="24">@Strings.so25_24</listEntry>
                 <listEntry value="25">@Strings.so25_25</listEntry>
-                <listEntry value="26">@Strings.so25_26</listEntry>
-                <listEntry value="27">@Strings.so25_27</listEntry>
                 <listEntry value="28">@Strings.so25_28</listEntry>
+                <listEntry value="26">@Strings.so25_26</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k7" title="@Strings.st7">
             <settingConfig type="list">
+                <listEntry value="15">@Strings.so7_15</listEntry>
+                <listEntry value="17">@Strings.so7_17</listEntry>
+                <listEntry value="16">@Strings.so7_16</listEntry>
                 <listEntry value="6">@Strings.so7_6</listEntry>
                 <listEntry value="7">@Strings.so7_7</listEntry>
                 <listEntry value="0">@Strings.so7_0</listEntry>
-                <listEntry value="8">@Strings.so7_8</listEntry>
                 <listEntry value="1">@Strings.so7_1</listEntry>
                 <listEntry value="2">@Strings.so7_2</listEntry>
                 <listEntry value="3">@Strings.so7_3</listEntry>
                 <listEntry value="4">@Strings.so7_4</listEntry>
+                <listEntry value="8">@Strings.so7_8</listEntry>
                 <listEntry value="5">@Strings.so7_5</listEntry>
                 <listEntry value="12">@Strings.so7_12</listEntry>
                 <listEntry value="9">@Strings.so7_9</listEntry>
                 <listEntry value="10">@Strings.so7_10</listEntry>
-                <listEntry value="17">@Strings.so7_17</listEntry>
-                <listEntry value="16">@Strings.so7_16</listEntry>
                 <listEntry value="11">@Strings.so7_11</listEntry>
                 <listEntry value="14">@Strings.so7_14</listEntry>
                 <listEntry value="13">@Strings.so7_13</listEntry>
-                <listEntry value="15">@Strings.so7_15</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k23" title="@Strings.st23">
@@ -345,6 +345,7 @@
         </setting>
         <setting propertyKey="@Properties.k13" title="@Strings.st13">
             <settingConfig type="list">
+                <listEntry value="9">@Strings.so13_9</listEntry>
                 <listEntry value="4">@Strings.so13_4</listEntry>
                 <listEntry value="6">@Strings.so13_6</listEntry>
                 <listEntry value="15">@Strings.so13_15</listEntry>
@@ -361,11 +362,11 @@
                 <listEntry value="3">@Strings.so13_3</listEntry>
                 <listEntry value="13">@Strings.so13_13</listEntry>
                 <listEntry value="2">@Strings.so13_2</listEntry>
-                <listEntry value="9">@Strings.so13_9</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k14" title="@Strings.st14">
             <settingConfig type="list">
+                <listEntry value="9">@Strings.so14_9</listEntry>
                 <listEntry value="4">@Strings.so14_4</listEntry>
                 <listEntry value="6">@Strings.so14_6</listEntry>
                 <listEntry value="15">@Strings.so14_15</listEntry>
@@ -382,11 +383,12 @@
                 <listEntry value="3">@Strings.so14_3</listEntry>
                 <listEntry value="13">@Strings.so14_13</listEntry>
                 <listEntry value="2">@Strings.so14_2</listEntry>
-                <listEntry value="9">@Strings.so14_9</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k2" title="@Strings.st2">
             <settingConfig type="list">
+                <listEntry value="10">@Strings.so2_10</listEntry>
+                <listEntry value="19">@Strings.so2_19</listEntry>
                 <listEntry value="0">@Strings.so2_0</listEntry>
                 <listEntry value="5">@Strings.so2_5</listEntry>
                 <listEntry value="16">@Strings.so2_16</listEntry>
@@ -405,12 +407,12 @@
                 <listEntry value="7">@Strings.so2_7</listEntry>
                 <listEntry value="14">@Strings.so2_14</listEntry>
                 <listEntry value="6">@Strings.so2_6</listEntry>
-                <listEntry value="10">@Strings.so2_10</listEntry>
-                <listEntry value="19">@Strings.so2_19</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k3" title="@Strings.st3">
             <settingConfig type="list">
+                <listEntry value="10">@Strings.so3_10</listEntry>
+                <listEntry value="19">@Strings.so3_19</listEntry>
                 <listEntry value="0">@Strings.so3_0</listEntry>
                 <listEntry value="5">@Strings.so3_5</listEntry>
                 <listEntry value="16">@Strings.so3_16</listEntry>
@@ -429,12 +431,12 @@
                 <listEntry value="7">@Strings.so3_7</listEntry>
                 <listEntry value="14">@Strings.so3_14</listEntry>
                 <listEntry value="6">@Strings.so3_6</listEntry>
-                <listEntry value="10">@Strings.so3_10</listEntry>
-                <listEntry value="19">@Strings.so3_19</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k4" title="@Strings.st4">
             <settingConfig type="list">
+                <listEntry value="10">@Strings.so4_10</listEntry>
+                <listEntry value="19">@Strings.so4_19</listEntry>
                 <listEntry value="0">@Strings.so4_0</listEntry>
                 <listEntry value="5">@Strings.so4_5</listEntry>
                 <listEntry value="16">@Strings.so4_16</listEntry>
@@ -453,12 +455,12 @@
                 <listEntry value="7">@Strings.so4_7</listEntry>
                 <listEntry value="14">@Strings.so4_14</listEntry>
                 <listEntry value="6">@Strings.so4_6</listEntry>
-                <listEntry value="10">@Strings.so4_10</listEntry>
-                <listEntry value="19">@Strings.so4_19</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k15" title="@Strings.st15">
             <settingConfig type="list">
+                <listEntry value="29">@Strings.so15_29</listEntry>
+                <listEntry value="39">@Strings.so15_39</listEntry>
                 <listEntry value="0">@Strings.so15_0</listEntry>
                 <listEntry value="32">@Strings.so15_32</listEntry>
                 <listEntry value="4">@Strings.so15_4</listEntry>
@@ -466,7 +468,6 @@
                 <listEntry value="5">@Strings.so15_5</listEntry>
                 <listEntry value="23">@Strings.so15_23</listEntry>
                 <listEntry value="22">@Strings.so15_22</listEntry>
-                <listEntry value="43">@Strings.so15_43</listEntry>
                 <listEntry value="47">@Strings.so15_47</listEntry>
                 <listEntry value="1">@Strings.so15_1</listEntry>
                 <listEntry value="2">@Strings.so15_2</listEntry>
@@ -475,11 +476,12 @@
                 <listEntry value="21">@Strings.so15_21</listEntry>
                 <listEntry value="13">@Strings.so15_13</listEntry>
                 <listEntry value="10">@Strings.so15_10</listEntry>
-                <listEntry value="39">@Strings.so15_39</listEntry>
                 <listEntry value="11">@Strings.so15_11</listEntry>
+                <listEntry value="49">@Strings.so15_49</listEntry>
+                <listEntry value="43">@Strings.so15_43</listEntry>
+                <listEntry value="17">@Strings.so15_17</listEntry>
                 <listEntry value="19">@Strings.so15_19</listEntry>
                 <listEntry value="40">@Strings.so15_40</listEntry>
-                <listEntry value="17">@Strings.so15_17</listEntry>
                 <listEntry value="18">@Strings.so15_18</listEntry>
                 <listEntry value="16">@Strings.so15_16</listEntry>
                 <listEntry value="15">@Strings.so15_15</listEntry>
@@ -487,6 +489,7 @@
                 <listEntry value="28">@Strings.so15_28</listEntry>
                 <listEntry value="42">@Strings.so15_42</listEntry>
                 <listEntry value="46">@Strings.so15_46</listEntry>
+                <listEntry value="45">@Strings.so15_45</listEntry>
                 <listEntry value="14">@Strings.so15_14</listEntry>
                 <listEntry value="48">@Strings.so15_48</listEntry>
                 <listEntry value="25">@Strings.so15_25</listEntry>
@@ -497,7 +500,6 @@
                 <listEntry value="41">@Strings.so15_41</listEntry>
                 <listEntry value="38">@Strings.so15_38</listEntry>
                 <listEntry value="44">@Strings.so15_44</listEntry>
-                <listEntry value="45">@Strings.so15_45</listEntry>
                 <listEntry value="7">@Strings.so15_7</listEntry>
                 <listEntry value="34">@Strings.so15_34</listEntry>
                 <listEntry value="31">@Strings.so15_31</listEntry>
@@ -507,12 +509,12 @@
                 <listEntry value="9">@Strings.so15_9</listEntry>
                 <listEntry value="33">@Strings.so15_33</listEntry>
                 <listEntry value="8">@Strings.so15_8</listEntry>
-                <listEntry value="29">@Strings.so15_29</listEntry>
-                <listEntry value="49">@Strings.so15_49</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k16" title="@Strings.st16">
             <settingConfig type="list">
+                <listEntry value="29">@Strings.so16_29</listEntry>
+                <listEntry value="39">@Strings.so16_39</listEntry>
                 <listEntry value="0">@Strings.so16_0</listEntry>
                 <listEntry value="32">@Strings.so16_32</listEntry>
                 <listEntry value="4">@Strings.so16_4</listEntry>
@@ -520,7 +522,6 @@
                 <listEntry value="5">@Strings.so16_5</listEntry>
                 <listEntry value="23">@Strings.so16_23</listEntry>
                 <listEntry value="22">@Strings.so16_22</listEntry>
-                <listEntry value="43">@Strings.so16_43</listEntry>
                 <listEntry value="47">@Strings.so16_47</listEntry>
                 <listEntry value="1">@Strings.so16_1</listEntry>
                 <listEntry value="2">@Strings.so16_2</listEntry>
@@ -529,11 +530,12 @@
                 <listEntry value="21">@Strings.so16_21</listEntry>
                 <listEntry value="13">@Strings.so16_13</listEntry>
                 <listEntry value="10">@Strings.so16_10</listEntry>
-                <listEntry value="39">@Strings.so16_39</listEntry>
                 <listEntry value="11">@Strings.so16_11</listEntry>
+                <listEntry value="49">@Strings.so16_49</listEntry>
+                <listEntry value="43">@Strings.so16_43</listEntry>
+                <listEntry value="17">@Strings.so16_17</listEntry>
                 <listEntry value="19">@Strings.so16_19</listEntry>
                 <listEntry value="40">@Strings.so16_40</listEntry>
-                <listEntry value="17">@Strings.so16_17</listEntry>
                 <listEntry value="18">@Strings.so16_18</listEntry>
                 <listEntry value="16">@Strings.so16_16</listEntry>
                 <listEntry value="15">@Strings.so16_15</listEntry>
@@ -541,6 +543,7 @@
                 <listEntry value="28">@Strings.so16_28</listEntry>
                 <listEntry value="42">@Strings.so16_42</listEntry>
                 <listEntry value="46">@Strings.so16_46</listEntry>
+                <listEntry value="45">@Strings.so16_45</listEntry>
                 <listEntry value="14">@Strings.so16_14</listEntry>
                 <listEntry value="48">@Strings.so16_48</listEntry>
                 <listEntry value="25">@Strings.so16_25</listEntry>
@@ -551,7 +554,6 @@
                 <listEntry value="41">@Strings.so16_41</listEntry>
                 <listEntry value="38">@Strings.so16_38</listEntry>
                 <listEntry value="44">@Strings.so16_44</listEntry>
-                <listEntry value="45">@Strings.so16_45</listEntry>
                 <listEntry value="7">@Strings.so16_7</listEntry>
                 <listEntry value="34">@Strings.so16_34</listEntry>
                 <listEntry value="31">@Strings.so16_31</listEntry>
@@ -561,12 +563,12 @@
                 <listEntry value="9">@Strings.so16_9</listEntry>
                 <listEntry value="33">@Strings.so16_33</listEntry>
                 <listEntry value="8">@Strings.so16_8</listEntry>
-                <listEntry value="29">@Strings.so16_29</listEntry>
-                <listEntry value="49">@Strings.so16_49</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k17" title="@Strings.st17">
             <settingConfig type="list">
+                <listEntry value="29">@Strings.so17_29</listEntry>
+                <listEntry value="39">@Strings.so17_39</listEntry>
                 <listEntry value="0">@Strings.so17_0</listEntry>
                 <listEntry value="32">@Strings.so17_32</listEntry>
                 <listEntry value="4">@Strings.so17_4</listEntry>
@@ -574,7 +576,6 @@
                 <listEntry value="5">@Strings.so17_5</listEntry>
                 <listEntry value="23">@Strings.so17_23</listEntry>
                 <listEntry value="22">@Strings.so17_22</listEntry>
-                <listEntry value="43">@Strings.so17_43</listEntry>
                 <listEntry value="47">@Strings.so17_47</listEntry>
                 <listEntry value="1">@Strings.so17_1</listEntry>
                 <listEntry value="2">@Strings.so17_2</listEntry>
@@ -583,11 +584,12 @@
                 <listEntry value="21">@Strings.so17_21</listEntry>
                 <listEntry value="13">@Strings.so17_13</listEntry>
                 <listEntry value="10">@Strings.so17_10</listEntry>
-                <listEntry value="39">@Strings.so17_39</listEntry>
                 <listEntry value="11">@Strings.so17_11</listEntry>
+                <listEntry value="49">@Strings.so17_49</listEntry>
+                <listEntry value="43">@Strings.so17_43</listEntry>
+                <listEntry value="17">@Strings.so17_17</listEntry>
                 <listEntry value="19">@Strings.so17_19</listEntry>
                 <listEntry value="40">@Strings.so17_40</listEntry>
-                <listEntry value="17">@Strings.so17_17</listEntry>
                 <listEntry value="18">@Strings.so17_18</listEntry>
                 <listEntry value="16">@Strings.so17_16</listEntry>
                 <listEntry value="15">@Strings.so17_15</listEntry>
@@ -595,6 +597,7 @@
                 <listEntry value="28">@Strings.so17_28</listEntry>
                 <listEntry value="42">@Strings.so17_42</listEntry>
                 <listEntry value="46">@Strings.so17_46</listEntry>
+                <listEntry value="45">@Strings.so17_45</listEntry>
                 <listEntry value="14">@Strings.so17_14</listEntry>
                 <listEntry value="48">@Strings.so17_48</listEntry>
                 <listEntry value="25">@Strings.so17_25</listEntry>
@@ -605,7 +608,6 @@
                 <listEntry value="41">@Strings.so17_41</listEntry>
                 <listEntry value="38">@Strings.so17_38</listEntry>
                 <listEntry value="44">@Strings.so17_44</listEntry>
-                <listEntry value="45">@Strings.so17_45</listEntry>
                 <listEntry value="7">@Strings.so17_7</listEntry>
                 <listEntry value="34">@Strings.so17_34</listEntry>
                 <listEntry value="31">@Strings.so17_31</listEntry>
@@ -615,12 +617,12 @@
                 <listEntry value="9">@Strings.so17_9</listEntry>
                 <listEntry value="33">@Strings.so17_33</listEntry>
                 <listEntry value="8">@Strings.so17_8</listEntry>
-                <listEntry value="29">@Strings.so17_29</listEntry>
-                <listEntry value="49">@Strings.so17_49</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k18" title="@Strings.st18">
             <settingConfig type="list">
+                <listEntry value="24">@Strings.so18_24</listEntry>
+                <listEntry value="25">@Strings.so18_25</listEntry>
                 <listEntry value="0">@Strings.so18_0</listEntry>
                 <listEntry value="1">@Strings.so18_1</listEntry>
                 <listEntry value="2">@Strings.so18_2</listEntry>
@@ -645,25 +647,25 @@
                 <listEntry value="21">@Strings.so18_21</listEntry>
                 <listEntry value="22">@Strings.so18_22</listEntry>
                 <listEntry value="23">@Strings.so18_23</listEntry>
-                <listEntry value="24">@Strings.so18_24</listEntry>
-                <listEntry value="25">@Strings.so18_25</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k31" title="@Strings.st31">
             <settingConfig type="list">
+                <listEntry value="24">@Strings.so31_24</listEntry>
+                <listEntry value="47">@Strings.so31_47</listEntry>
+                <listEntry value="43">@Strings.so31_43</listEntry>
                 <listEntry value="49">@Strings.so31_49</listEntry>
                 <listEntry value="6">@Strings.so31_6</listEntry>
                 <listEntry value="26">@Strings.so31_26</listEntry>
                 <listEntry value="37">@Strings.so31_37</listEntry>
                 <listEntry value="21">@Strings.so31_21</listEntry>
                 <listEntry value="33">@Strings.so31_33</listEntry>
+                <listEntry value="51">@Strings.so31_51</listEntry>
                 <listEntry value="50">@Strings.so31_50</listEntry>
-                <listEntry value="2">@Strings.so31_2</listEntry>
-                <listEntry value="47">@Strings.so31_47</listEntry>
-                <listEntry value="4">@Strings.so31_4</listEntry>
-                <listEntry value="34">@Strings.so31_34</listEntry>
                 <listEntry value="10">@Strings.so31_10</listEntry>
                 <listEntry value="42">@Strings.so31_42</listEntry>
+                <listEntry value="4">@Strings.so31_4</listEntry>
+                <listEntry value="34">@Strings.so31_34</listEntry>
                 <listEntry value="11">@Strings.so31_11</listEntry>
                 <listEntry value="9">@Strings.so31_9</listEntry>
                 <listEntry value="8">@Strings.so31_8</listEntry>
@@ -671,6 +673,9 @@
                 <listEntry value="19">@Strings.so31_19</listEntry>
                 <listEntry value="36">@Strings.so31_36</listEntry>
                 <listEntry value="40">@Strings.so31_40</listEntry>
+                <listEntry value="39">@Strings.so31_39</listEntry>
+                <listEntry value="41">@Strings.so31_41</listEntry>
+                <listEntry value="2">@Strings.so31_2</listEntry>
                 <listEntry value="7">@Strings.so31_7</listEntry>
                 <listEntry value="45">@Strings.so31_45</listEntry>
                 <listEntry value="46">@Strings.so31_46</listEntry>
@@ -682,29 +687,24 @@
                 <listEntry value="35">@Strings.so31_35</listEntry>
                 <listEntry value="32">@Strings.so31_32</listEntry>
                 <listEntry value="38">@Strings.so31_38</listEntry>
-                <listEntry value="39">@Strings.so31_39</listEntry>
-                <listEntry value="41">@Strings.so31_41</listEntry>
                 <listEntry value="3">@Strings.so31_3</listEntry>
                 <listEntry value="44">@Strings.so31_44</listEntry>
                 <listEntry value="28">@Strings.so31_28</listEntry>
                 <listEntry value="0">@Strings.so31_0</listEntry>
                 <listEntry value="1">@Strings.so31_1</listEntry>
-                <listEntry value="12">@Strings.so31_12</listEntry>
-                <listEntry value="13">@Strings.so31_13</listEntry>
+                <listEntry value="15">@Strings.so31_15</listEntry>
+                <listEntry value="52">@Strings.so31_52</listEntry>
                 <listEntry value="14">@Strings.so31_14</listEntry>
+                <listEntry value="13">@Strings.so31_13</listEntry>
+                <listEntry value="12">@Strings.so31_12</listEntry>
                 <listEntry value="17">@Strings.so31_17</listEntry>
                 <listEntry value="18">@Strings.so31_18</listEntry>
                 <listEntry value="29">@Strings.so31_29</listEntry>
-                <listEntry value="43">@Strings.so31_43</listEntry>
-                <listEntry value="15">@Strings.so31_15</listEntry>
                 <listEntry value="5">@Strings.so31_5</listEntry>
+                <listEntry value="53">@Strings.so31_53</listEntry>
                 <listEntry value="48">@Strings.so31_48</listEntry>
                 <listEntry value="20">@Strings.so31_20</listEntry>
                 <listEntry value="27">@Strings.so31_27</listEntry>
-                <listEntry value="24">@Strings.so31_24</listEntry>
-                <listEntry value="51">@Strings.so31_51</listEntry>
-                <listEntry value="52">@Strings.so31_52</listEntry>
-                <listEntry value="53">@Strings.so31_53</listEntry>
             </settingConfig>
         </setting>
         <setting propertyKey="@Properties.k10" title="@Strings.st10">

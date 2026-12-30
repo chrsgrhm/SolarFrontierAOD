@@ -135,6 +135,8 @@ module Cfg {
     const L1 = [ 3, 4, 5, 6, 10, 11, 13, 15, 16, 18, 21, 25, 26, 27, 33, 34, 48 ]b;    // line 1 text options 3.. -> line-3 metric
 
     // the short items for half of line 3, in the settings' order: its own (from 100), then column options (29: off)
+    const CO_WEEK = 39;        // columns: week number and temperature now (39 and 43 were second copies of Body
+    const CO_TEMP = 43;        // Battery and Descended)
     const IT_WEEK = 100;
     const IT_TEMP = 101;
     const IT_SECS = 102;

@@ -510,10 +510,10 @@ class SolarFrontierView extends WatchUi.WatchFace {
     private function drawRow2(dc as Dc) as Void {
         var vk = cfg[Cfg.R2_VALUE];
         var vIcon = null;
-        var text;
-        if (vk == 1) {
-            vIcon = Ic.F_BATT;
-            text = (battDays != null) ? num(battDays) + "D" : "--";
+        var days = vk == 1 && battDays != null;          // days left: bold digits as in the date, then a small D set
+        var text;                                        // apart (in one size, "20D" read as "200")
+        if (vk == 1) {                                   // (with the drawn battery, as for the %)
+            text = days ? glyphs(0, num(battDays)) : "--";
         } else if (vk == 2) {
             vIcon = Ic.I_BOLT;
             text = num(bodyBattery);
@@ -540,13 +540,14 @@ class SolarFrontierView extends WatchUi.WatchFace {
         }
         var lit = rampOn ? rampLit(rk) : 0;
         var glyph = rampOn ? Ic.RAMP[rk] : 255;
-        var tw = valueOn ? dc.getTextWidthInPixels(text, fSmall) : 0;
+        var tw = valueOn ? dc.getTextWidthInPixels(text, fSmall) + (days ? 11 : 0) : 0;
         var vw = valueOn ? ((vIcon == null) ? 19 : 15) : 0;
         var gw = (glyph == 255) ? 0 : 11;
         var w = vw + tw + (valueOn && rampOn ? 6 : 0) + gw + (rampOn ? 29 : 0);
         var x = 60 - w / 2;
-        if (x + w > 100) {
-            x = 100 - w;
+        var right = days ? 104 : 100;                    // days are wider: closer to the ring, off the cut corner
+        if (x + w > right) {
+            x = right - w;
         }
         if (x < 11) {
             x = 11;
@@ -571,7 +572,10 @@ class SolarFrontierView extends WatchUi.WatchFace {
             drawIconBox(dc, vIcon, x, 30, 11, 11);
         }
         if (valueOn) {
-            dc.drawText(x + vw, 30, fSmall, text, Graphics.TEXT_JUSTIFY_LEFT);
+            dc.drawText(x + vw, days ? 28 : 30, fSmall, text, Graphics.TEXT_JUSTIFY_LEFT);
+            if (days) {
+                dc.drawText(x + vw + tw - 8, 31, fSmall, "D", Graphics.TEXT_JUSTIFY_LEFT);
+            }
             dc.setColor(fg, Graphics.COLOR_TRANSPARENT);    // (after a low battery's inverted box)
         }
         if (!rampOn) {
@@ -1837,11 +1841,11 @@ class SolarFrontierView extends WatchUi.WatchFace {
     // [ icon, text ] of a column option, or of one of line 3's own short items (Cfg.HALF). Icon: 255 none, IT_WIND the
     // direction arrow, IT_SEC the running seconds with their label.
     private function colItem(kind, now) {
-        if (kind == Cfg.IT_WEEK) {
-            var g = Gregorian.info(now, Time.FORMAT_SHORT);
+        if (kind == Cfg.IT_WEEK || kind == Cfg.CO_WEEK) {
+            var g = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
             return [ 255, "W" + isoWeek(g.year, g.month, g.day, g.day_of_week).format("%d") ];
         }
-        if (kind == Cfg.IT_TEMP) {
+        if (kind == Cfg.IT_TEMP || kind == Cfg.CO_TEMP) {
             return [ 255, degText(wx[1]) ];
         }
         if (kind == Cfg.IT_SECS) {

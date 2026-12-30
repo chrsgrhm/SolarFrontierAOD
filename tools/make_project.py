@@ -47,11 +47,17 @@ text = json.load(open(os.path.join(TOOLS, "settings_text.json")))
 
 def display_order(i):
     """Positions of the options of setting i in the order they are shown (stored values unchanged):
-    long lists by theme, the update interval by minutes, everything else as stored."""
+    long lists by topic (one order for all of them: "order"), Off and None first, the update interval by minutes."""
     title, opts = text["t"][i], text["o"][i]
     if title in text["sorted"]:
         rank = {lab: r for r, lab in enumerate(text["order"])}
-        return sorted(range(len(opts)), key=lambda j: (rank.get(opts[j], 999), j))
+        assert set(opts) <= set(rank) and len(set(opts)) == len(opts), (title, set(opts) - set(rank))
+        return sorted(range(len(opts)), key=lambda j: rank[opts[j]])
+    if title == "Extra values":                       # off, then always, then on wrist raise; one part before two or three
+        return sorted(range(len(opts)), key=lambda j: (opts[j] != "Off", not opts[j].startswith("Always"),
+                                                       opts[j].count("+") + 1, "gauges" not in opts[j], "rows" not in opts[j]))
+    if title in ("Line 1 icon", "Chart shows"):       # None / Off first, then as stored
+        return sorted(range(len(opts)), key=lambda j: (opts[j] not in ("None", "Off"), opts[j] != "Big text", j))
     if title == "Weather source":
         return sorted(range(len(opts)), key=lambda j: int((opts[j] + " 99").split()[1]))
     return list(range(len(opts)))

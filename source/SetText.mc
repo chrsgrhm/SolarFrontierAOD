@@ -12,7 +12,7 @@ module SetText {
     // Where setting i's list starts (identical lists are shared): its page, and the options before it on that page.
     // Built here, so no table stays in memory.
     function start(i) as Lang.Array {
-        return [ [ 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 5, 6, 6, 6, 7, 8, 8, 2, 9, 9, 9, 0, 10, 10, 11 ]b[i], [ 0, 8, 15, 15, 15, 35, 39, 2, 20, 11, 40, 7, 10, 12, 12, 29, 29, 29, 9, 1, 21, 29, 7, 25, 29, 11, 9, 40, 52, 0, 2, 9, 26 ]b[i] ];
+        return [ [ 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 5, 6, 6, 6, 7, 8, 8, 2, 9, 9, 9, 0, 10, 10, 11 ]b[i], [ 0, 8, 15, 15, 15, 35, 39, 2, 20, 11, 40, 7, 10, 12, 12, 29, 29, 29, 8, 1, 21, 29, 7, 26, 30, 11, 11, 42, 54, 0, 11, 18, 30 ]b[i] ];
     }
 
     // The n-th label of a text of labels, each after its length (two digits).

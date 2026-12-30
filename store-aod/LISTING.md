@@ -24,16 +24,16 @@ GOOD TO KNOW
 - Forecasts are indications, not official warnings. The health values are for information only, not for medical use.
 
 PRIVACY
-For weather, the watch sends its position to Open-Meteo.com through your phone. The developer of this version collects nothing. To stop it, set Weather source to Garmin. Full policy: https://github.com/chrsgrhm/SolarFrontierAOD/blob/HEAD/PRIVACY.md
+For weather, the watch sends its position to Open-Meteo.com through your phone. The developer of this version collects nothing. To stop it, set Weather source to Garmin. Full policy: YOUR-GITHUB-LINK/blob/HEAD/PRIVACY.md
 
 SOURCE AND CREDITS
-- Free software under the GNU GPL v3 or later. Source code: https://github.com/chrsgrhm/SolarFrontierAOD
+- Free software under the GNU GPL v3 or later. Source code: YOUR-GITHUB-LINK
 - Based on Solar Frontier 1.10 by nihasaRO: https://github.com/nihasaRO/SolarFrontier. Modified December 2026.
 - Weather data by Open-Meteo.com (CC BY 4.0). Air quality and pollen: Copernicus Atmosphere Monitoring Service via Open-Meteo.
 - Font based on Saira Semi Condensed by Omnibus-Type (SIL Open Font License 1.1).
 
 SUPPORT
-Free, in my spare time. Report problems at https://github.com/chrsgrhm/SolarFrontierAOD/issues
+Free, in my spare time. Report problems at YOUR-GITHUB-LINK/issues
 
 ## What's new: short summary
 
@@ -45,11 +45,12 @@ NEW
 - Line 3 can show two short items side by side, such as the week number and temperature. Set Line 3 to "Two items", then choose the left and right.
 - Any row can show one to three items, such as heart rate, altitude and rain chance. Set a row to "Columns (1 to 3)", then choose them right below it.
 - Items in a row size themselves: the fewer you show, the larger they are.
-- Big text can now show the week number or temperature.
+- Columns and Big text can now show the week number or temperature.
 
 IMPROVED
 - The time is now centered with two-digit hours too.
 - Battery days left is easier to read.
+- Setting lists are easier to browse: Off comes first, then special choices, then everything by topic.
 - Simpler settings: gauge style is now part of Theme, and the weather source and update time are one setting.
 - Lower memory use.
 

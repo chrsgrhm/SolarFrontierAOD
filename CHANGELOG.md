@@ -8,6 +8,8 @@ Store numbers and these build numbers may differ; each release here notes the bu
 - New row option Columns (1 to 3): the Chart layout's three columns in one row; columns set to Off leave no gap. In a row, one item is drawn large, two medium, three small; icons give way when the numbers are long.
 - Memory: the settings menu ran out of memory on the watch. The weather is let go while the menu is open, and the face is back at 34 settings: Gauge style is part of Theme (Dark or Light, bar gauges), Weather source and update interval are one setting. The fallback for an exceeded power budget is gone (measured: 1.2 ms of the 30 ms allowed).
 - The time is centred as a whole with two hour digits too (it was centred on the colon).
+- Battery days left is easier to read: bold digits, a separate D ("20D" looked like "200") and the larger battery that fills with the charge.
+- Settings lists: one order by topic in every list, with Off first and the special choices next. Columns can show the week number and the temperature (in place of two options that were listed twice).
 - Settings menu: Rows layout comes before Chart layout and lists Column 1 to 3 itself while a row is set to Columns.
 - Removed: prayer times and religious dates, to make room (about 2 kB). Big text can show the week number and the temperature instead.
 - Defaults for new installs: line 3 week number and temperature; row 3 heart rate, altitude and rain chance.
